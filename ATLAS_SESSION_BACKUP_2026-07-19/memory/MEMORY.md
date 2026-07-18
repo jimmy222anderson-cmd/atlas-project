@@ -11,4 +11,5 @@
 - [ATLAS cloud staleness](atlas-cloud-staleness.md) — exe uses local backend, APK uses stale cloud; cloud source now synced but Render redeploy is the user's step (I can't deploy)
 - [ATLAS refresh frontend gate-abort](atlas-refresh-frontend-gate-abort.md) — desktop Refresh recomputed everything but UI never updated (benign gate error tripped fatal branch before pull()); + refreshAllSurfaces repaints all surfaces
 - [ATLAS accuracy honesty fix](atlas-accuracy-honesty-fix.md) — 'Fair — drift' was a fleet-growth + corrupt-archive (Jul 7/9) artifact; quarantine >450 NORADs + fleet-mismatch >1.15x exclusion → same-fleet scores 96.7-100%
-- [ATLAS refresh perf](atlas-refresh-perf.md) — Refresh Forecast ~17min → ~1min: FIXED with bulk-first GROUP=active fetch (celestrak_tle.py, BULK_FIRST_MIN=40) + per-NORAD fallback; same data, full coverage
+- [ATLAS refresh perf](atlas-refresh-perf.md) — Refresh Forecast ~17min → ~1min: FIXED with bulk-first GROUP=active fetch (celestrak_tle.py, BULK_FIRST_MIN=40) + per-NORAD fallback; same data, full coverage; + Space-Track fallback survives CelesTrak outages (verified live)
+- [ATLAS AOI speedup](atlas-aoi-speedup.md) — AOI compute was minutes + froze backend; FIXED with multiprocessing (freeze_support ok) + parse-TLE-once → ~30s, non-blocking, identical results

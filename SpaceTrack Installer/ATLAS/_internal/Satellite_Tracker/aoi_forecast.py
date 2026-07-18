@@ -22,6 +22,37 @@ from datetime import timezone, timedelta
 # consistent with the main forecast.
 from forecast_15day import propagate, _solar_elevation_deg, _per_sat_buffer_deg
 
+try:
+    from sgp4.api import Satrec as _Satrec, jday as _jday
+except Exception:                                   # pragma: no cover
+    _Satrec = _jday = None
+
+
+def _prop_from_satrec(sat, dt):
+    """SGP4 → (lat_deg, lon_deg, alt_km) from a PRE-PARSED Satrec. The AOI scan
+    calls this ~14,400×/satellite; parsing the TLE once per satellite (rather than
+    once per timestep, as propagate()→twoline2rv does) removes the dominant cost.
+    Math is byte-identical to forecast_15day._propagate_sgp4 so results are the same."""
+    try:
+        jd, fr = _jday(dt.year, dt.month, dt.day,
+                       dt.hour, dt.minute, dt.second + dt.microsecond / 1e6)
+        e, r, _v = sat.sgp4(jd, fr)
+        if e != 0:
+            return None
+        x, y, z = r  # TEME km
+        j2k = datetime.datetime(2000, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
+        d = (dt - j2k).total_seconds() / 86400.0
+        gmst = math.radians((280.46061837 + 360.98564736629 * d) % 360)
+        cg, sg = math.cos(gmst), math.sin(gmst)
+        xe = x * cg + y * sg
+        ye = -x * sg + y * cg
+        lon = math.degrees(math.atan2(ye, xe))
+        lat = math.degrees(math.atan2(z, math.sqrt(xe ** 2 + ye ** 2)))
+        alt = math.sqrt(x ** 2 + y ** 2 + z ** 2) - 6371.0
+        return lat, lon, alt
+    except (ValueError, RuntimeError, OverflowError):
+        return None
+
 # Two-phase scan: a cheap COARSE pass locates when a satellite is near the AOI
 # (its wide tilt bbox is reliably caught at 2-min steps), then a FINE pass only
 # inside those brief windows accurately detects overhead + entry/exit. This is
@@ -91,6 +122,18 @@ def _sat_day_passes(line1: str, line2: str, day: datetime.date,
              - timedelta(hours=5))
     end = start + timedelta(days=1)
 
+    # Parse the orbit ONCE (not per timestep). Fast path uses the pre-parsed
+    # Satrec; if sgp4 is unavailable or the TLE won't parse, fall back to the
+    # shared propagate() so behaviour/accuracy is unchanged.
+    _sat = None
+    if _Satrec is not None:
+        try:
+            _sat = _Satrec.twoline2rv(line1, line2)
+        except Exception:
+            _sat = None
+    def _prop(t):
+        return _prop_from_satrec(_sat, t) if _sat is not None else propagate(line1, line2, t)
+
     def _in_tilt(lat, lon):
         return tb_lat0 <= lat <= tb_lat1 and tb_lon0 <= lon <= tb_lon1
 
@@ -99,7 +142,7 @@ def _sat_day_passes(line1: str, line2: str, day: datetime.date,
     hits = []
     t = start
     while t <= end:
-        pos = propagate(line1, line2, t)
+        pos = _prop(t)
         if pos and _in_tilt(pos[0], pos[1]):
             hits.append(t)
         t += coarse
@@ -124,7 +167,7 @@ def _sat_day_passes(line1: str, line2: str, day: datetime.date,
         t = max(rs, start)
         rend = min(re, end)
         while t <= rend:
-            pos = propagate(line1, line2, t)
+            pos = _prop(t)
             if pos is None:
                 t += fine
                 continue
@@ -176,6 +219,47 @@ def _pkt_min(dt: datetime.datetime) -> int:
     """UTC datetime → minute-of-day in PKT (0..1440)."""
     p = dt + timedelta(hours=5)
     return p.hour * 60 + p.minute
+
+
+def _sat_passes_all_days(task):
+    """Worker (module-level → picklable): every per-day arc list for ONE
+    satellite. Produces results IDENTICAL to calling _sat_day_passes serially;
+    it only exists so the SGP4-heavy scan can run in a separate process."""
+    l1, l2, days, start_ord, poly, bbox, bl, bo = task
+    sd = datetime.date.fromordinal(start_ord)
+    out = []
+    for di in range(days):
+        day = sd + timedelta(days=di)
+        try:
+            out.append(_sat_day_passes(l1, l2, day, poly, bbox, bl, bo))
+        except Exception:
+            out.append([])
+    return out
+
+
+def _parallel_sat_passes(tasks: list) -> list:
+    """Run _sat_passes_all_days across CPU cores in separate PROCESSES. This both
+    speeds the scan up ~Ncores× AND stops it freezing the backend (the GIL is
+    released while the pool workers run, so the FastAPI event loop keeps serving
+    /aoi/status etc). Degrades gracefully to serial on any failure or a tiny
+    workload — behaviour is never worse than the old single-threaded path.
+    (Safe in the frozen exe: atlas_launcher.py calls multiprocessing.freeze_support().)"""
+    import os
+    n = len(tasks)
+    if n == 0:
+        return []
+    workers = min((os.cpu_count() or 2), 8)
+    if workers <= 1 or n < 4:
+        return [_sat_passes_all_days(t) for t in tasks]
+    try:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            return list(ex.map(_sat_passes_all_days, tasks,
+                               chunksize=max(1, n // (workers * 4))))
+    except Exception as e:
+        print("[AOI] parallel pool unavailable (%s: %s) — serial fallback"
+              % (type(e).__name__, str(e)[:80]))
+        return [_sat_passes_all_days(t) for t in tasks]
 
 
 def compute_aoi_forecast(poly: list[list[float]], sats: list[dict],
@@ -240,6 +324,18 @@ def compute_aoi_forecast(poly: list[list[float]], sats: list[dict],
         fleet.append(s)
     sats = fleet
 
+    # ── Parallel precompute of every (satellite × day) pass set ──────────────
+    # The SGP4 scan is essentially the entire cost of this function. Run it once,
+    # up front, across CPU cores (separate processes) instead of serially inside
+    # the day/sat loops below. `_all[si]` = [arcs_day0, arcs_day1, ...] for sats[si]
+    # — the aggregation loop is otherwise unchanged, so results are identical.
+    _tasks = [
+        (s["line1"], s["line2"], days, start_date.toordinal(), poly, bbox,
+         *buf_map.get(s.get("norad"), (TILT_BUF_LAT, TILT_BUF_LON)))
+        for s in sats
+    ]
+    _all = _parallel_sat_passes(_tasks)
+
     out_days = []
     for di in range(days):
         day = start_date + timedelta(days=di)
@@ -255,11 +351,9 @@ def compute_aoi_forecast(poly: list[list[float]], sats: list[dict],
         n_oth_over = n_oth_tilt = 0
         seen = set()
 
-        for s in sats:
-            _bl, _bo = buf_map.get(s.get("norad"), (TILT_BUF_LAT, TILT_BUF_LON))
-            try:
-                arcs = _sat_day_passes(s["line1"], s["line2"], day, poly, bbox, _bl, _bo)
-            except Exception:
+        for si, s in enumerate(sats):
+            arcs = _all[si][di]          # precomputed (parallel) — identical to _sat_day_passes
+            if not arcs:
                 continue
             _sensor_u = str(s.get("sensor", "")).upper()
             is_sar = "SAR" in _sensor_u

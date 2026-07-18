@@ -70,6 +70,13 @@ Fleet: 380 curated ≤3 m satellites (595 catalog → 380 after the ≤3 m filte
 - Caveat: this session's outage seemed to hit BOTH hosts at the network layer, so the fallback helps *CelesTrak-specific* outages (independent hosts), not a total network loss. Not live-verified for the same reason. Synced to cloud mirror.
 - Memory: `atlas-refresh-perf.md`.
 
+### H. AOI compute speedup — parallel + parse-once (`aoi_forecast.py`) ← NEWEST
+- Problem: drawing an AOI (`/api/aoi/compute`) took minutes AND froze the whole backend (HTTP 000) until done. Pure CPU (~5M SGP4 calls), GIL-bound in the backend thread. NOT a CelesTrak issue (AOI reads the local cache = the CelesTrak/Space-Track data the refresh wrote).
+- Fix 1 — parallelise across cores: `_parallel_sat_passes` + worker `_sat_passes_all_days` via `ProcessPoolExecutor` (≤8 workers, serial fallback). Separate processes → GIL released → backend stays responsive (verified: health=200 + live status during compute). Safe in the exe because `atlas_launcher.py` calls `multiprocessing.freeze_support()`.
+- Fix 2 — parse TLE once/sat: added `_prop_from_satrec()` (math identical to `_propagate_sgp4`); `_sat_day_passes` parses one `Satrec` up front instead of re-parsing on all ~14,400 calls/sat.
+- Result: **minutes+freezing → ~30 s**, byte-identical output (day0 blind_min=312/over=464/tilt=188/sats=369, 9934 passes). Verified live through the backend. Decision: AOI keeps reading the shared refresh cache (parity), not its own live fetch. Backend-only → exe rebuilt, cloud-synced, APK unchanged.
+- Memory: `atlas-aoi-speedup.md`.
+
 ---
 
 ## 3. Distributables state (`D:\Sat\SpaceTrack Installer\`)
