@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>ATLAS — Operations Dashboard</title>
+<style>
+:root{
+  --bg:#0B1220; --bg2:#111827; --card:#1E293B; --card2:#182235;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.04);
+  --pri:#2563EB; --sec:#3B82F6; --acc:#06B6D4;
+  --ok:#22C55E; --warn:#F59E0B; --bad:#EF4444;
+  --tx:#FFFFFF; --tx2:#CBD5E1; --mut:#94A3B8;
+  --r:12px; --r2:14px;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 32px -12px rgba(0,0,0,.55);
+  --grad:linear-gradient(135deg,#2563EB,#06B6D4);
+  --sbw:236px;
+  --f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+.light{
+  --bg:#EEF2F7; --bg2:#F7F9FC; --card:#FFFFFF; --card2:#F1F5F9;
+  --line:rgba(15,23,42,.10); --line2:rgba(15,23,42,.05);
+  --tx:#0B1220; --tx2:#334155; --mut:#64748B;
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset,0 12px 30px -14px rgba(15,23,42,.22);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--f);
+  font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+.tnum{font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:rgba(37,99,235,.35)}
+.shell{display:grid;grid-template-rows:56px 1fr 30px;height:100vh}
+
+/* ---------- TOP NAV ---------- */
+.nav{display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--bg2);
+  border-bottom:1px solid var(--line);position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding-right:14px;border-right:1px solid var(--line)}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;
+  box-shadow:0 6px 18px -6px rgba(37,99,235,.7)}
+.logo svg{width:18px;height:18px;color:#fff}
+.brand b{font-size:15px;letter-spacing:.5px}
+.brand span{font-size:10.5px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;display:block;margin-top:-2px}
+.search{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--mut);transition:.15s}
+.search:hover{border-color:rgba(59,130,246,.5)}
+.search svg{width:16px;height:16px;flex:none}
+.search input{flex:1;background:none;border:0;outline:none;color:var(--tx);font-size:13.5px}
+.search input::placeholder{color:var(--mut)}
+.kbd{font-size:10.5px;color:var(--mut);border:1px solid var(--line);border-radius:6px;
+  padding:2px 6px;background:var(--bg)}
+.nav-sp{flex:1}
+.nav-r{display:flex;align-items:center;gap:6px}
+.ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--tx2);
+  position:relative;transition:.15s}
+.ic:hover{background:var(--card);color:var(--tx)}
+.ic svg{width:18px;height:18px}
+.dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--bad);
+  border:2px solid var(--bg2)}
+.prof{display:flex;align-items:center;gap:9px;padding:4px 10px 4px 4px;margin-left:6px;
+  border:1px solid var(--line);border-radius:30px;background:var(--card)}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#06B6D4);
+  display:grid;place-items:center;font-size:12px;font-weight:600}
+.prof small{font-size:12px;color:var(--tx2);line-height:1.1}
+.prof small b{display:block;color:var(--tx);font-size:12.5px}
+
+/* ---------- BODY ---------- */
+.body{display:grid;grid-template-columns:var(--sbw) 1fr;min-height:0}
+.body.collapsed{--sbw:66px}
+.sb{background:var(--bg2);border-right:1px solid var(--line);padding:12px 12px 16px;
+  display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.sb::-webkit-scrollbar{width:0}
+.sb-lab{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);
+  margin:14px 10px 6px;white-space:nowrap}
+.collapsed .sb-lab{opacity:0;height:8px;margin:8px 0 0}
+.nl{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:10px;color:var(--tx2);
+  white-space:nowrap;transition:.14s;position:relative}
+.nl svg{width:18px;height:18px;flex:none}
+.nl span{font-size:13.5px;font-weight:500}
+.collapsed .nl span{opacity:0;pointer-events:none}
+.nl:hover{background:var(--card);color:var(--tx)}
+.nl.on{background:linear-gradient(90deg,rgba(37,99,235,.22),rgba(6,182,212,.06));color:#fff}
+.nl.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+.nl.on svg{color:var(--acc)}
+.sb-toggle{margin-top:auto;justify-content:center}
+
+/* ---------- MAIN ---------- */
+.main{overflow-y:auto;padding:22px 26px 40px}
+.main::-webkit-scrollbar{width:10px}
+.main::-webkit-scrollbar-thumb{background:var(--card);border-radius:8px;border:3px solid var(--bg)}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.phead h1{margin:0;font-size:23px;font-weight:650;letter-spacing:-.02em;text-wrap:balance}
+.phead p{margin:3px 0 0;color:var(--mut);font-size:13px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{padding:6px 13px;border-radius:7px;font-size:12.5px;color:var(--mut);font-weight:500}
+.seg button.on{background:var(--pri);color:#fff}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-size:12px;font-weight:600;
+  padding:6px 12px;border:1px solid rgba(34,197,94,.25);border-radius:20px;background:rgba(34,197,94,.08)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(6,1fr);margin-bottom:16px}
+@media(max-width:1400px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--shadow)}
+.kpi{padding:15px 16px;position:relative;overflow:hidden;transition:.18s}
+.kpi:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.4)}
+.kpi .top{display:flex;align-items:center;justify-content:space-between;color:var(--mut);
+  font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.kpi .bi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--card2)}
+.kpi .bi svg{width:16px;height:16px}
+.kpi .val{font-size:29px;font-weight:680;letter-spacing:-.03em;margin:9px 0 2px}
+.kpi .sub{font-size:12px;display:flex;align-items:center;gap:6px}
+.chip{font-size:11px;font-weight:650;padding:2px 7px;border-radius:20px}
+.up{color:var(--ok);background:rgba(34,197,94,.12)}
+.dn{color:var(--bad);background:rgba(239,68,68,.12)}
+.fl{color:var(--acc);background:rgba(6,182,212,.12)}
+.spark{position:absolute;right:0;bottom:0;left:0;height:34px;opacity:.9}
+
+.row2{grid-template-columns:1.7fr 1fr 1.25fr;margin-bottom:16px}
+@media(max-width:1400px){.row2{grid-template-columns:1fr 1fr}.map-card{grid-column:1/-1}}
+@media(max-width:1000px){.row2{grid-template-columns:1fr}}
+.ch{padding:16px 18px}
+.ch-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.ch-h h3{margin:0;font-size:14.5px;font-weight:620}
+.ch-h .mut{font-size:12px}
+.legend{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.legend div{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--tx2)}
+.sw{width:9px;height:9px;border-radius:3px}
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut-c{position:relative;width:150px;height:150px;flex:none}
+.donut-mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut-mid b{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.donut-mid small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.dleg{display:flex;flex-direction:column;gap:11px;flex:1}
+.dleg .li{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.dleg .li .l{display:flex;align-items:center;gap:9px;color:var(--tx2)}
+.dleg .li b{font-variant-numeric:tabular-nums}
+
+/* mini map */
+.map-card{padding:0;overflow:hidden;position:relative}
+.map-head{position:absolute;top:14px;left:16px;right:16px;z-index:3;display:flex;
+  align-items:center;justify-content:space-between}
+.map-head h3{margin:0;font-size:14px;font-weight:620;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.aoi-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--acc);
+  border:1px solid rgba(6,182,212,.4);background:rgba(6,182,212,.1);padding:3px 8px;border-radius:6px}
+#map{display:block;width:100%;height:260px}
+.map-foot{position:absolute;bottom:12px;left:16px;right:16px;z-index:3;display:flex;
+  justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--tx2)}
+.mtool{display:flex;flex-direction:column;gap:6px}
+.mtool button{width:32px;height:32px;border-radius:9px;background:rgba(17,24,39,.75);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--tx2);backdrop-filter:blur(6px)}
+.mtool button:hover{color:#fff;border-color:rgba(59,130,246,.5)}
+.mtool svg{width:15px;height:15px}
+
+.row3{grid-template-columns:1.15fr 1.4fr 1fr}
+@media(max-width:1200px){.row3{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.row3{grid-template-columns:1fr}}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 10px}
+.sec-h h3{margin:0;font-size:14.5px;font-weight:620}
+.link{color:var(--sec);font-size:12.5px;font-weight:550}
+.tl{padding:2px 18px 16px}
+.tli{display:flex;gap:13px;padding:10px 0;border-top:1px solid var(--line2)}
+.tli:first-child{border-top:0}
+.tdot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none;box-shadow:0 0 0 4px var(--card)}
+.tli .tx{font-size:13px;color:var(--tx2)}
+.tli .tx b{color:var(--tx);font-weight:600}
+.tli time{font-size:11px;color:var(--mut);margin-left:auto;white-space:nowrap;padding-left:10px}
+
+.passes{padding:4px 8px 10px}
+.prow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;
+  padding:9px 10px;border-radius:10px;transition:.12s}
+.prow:hover{background:var(--card2)}
+.psat{display:flex;align-items:center;gap:11px;min-width:0}
+.pflag{width:26px;height:26px;border-radius:7px;background:var(--card2);display:grid;place-items:center;
+  font-size:13px;flex:none}
+.psat .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psat .op{font-size:11px;color:var(--mut)}
+.tag{font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 7px;border-radius:6px;text-transform:uppercase}
+.t-opt{color:#7dd3fc;background:rgba(56,189,248,.13)}
+.t-sar{color:#c4b5fd;background:rgba(167,139,250,.14)}
+.t-mil{color:#fca5a5;background:rgba(248,113,113,.13)}
+.peta{font-size:12.5px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.peta small{display:block;color:var(--mut);font-weight:500;font-size:10.5px}
+
+.imgs{padding:4px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.thumb{border-radius:11px;height:96px;position:relative;overflow:hidden;border:1px solid var(--line);
+  display:flex;align-items:flex-end;padding:9px}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.thumb .m{position:relative;z-index:2;font-size:11px;font-weight:600;text-shadow:0 1px 4px #000}
+.thumb .m small{display:block;color:#e2e8f0;font-weight:500;font-size:10px}
+.thumb .lv{position:absolute;top:8px;right:8px;z-index:2;font-size:9.5px;font-weight:700;
+  padding:2px 6px;border-radius:5px;background:rgba(11,18,32,.7);border:1px solid var(--line);letter-spacing:.05em}
+
+/* progress */
+.bars{padding:6px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.bar .bh{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px}
+.bar .bh b{font-variant-numeric:tabular-nums}
+.track{height:7px;border-radius:6px;background:var(--card2);overflow:hidden}
+.fillb{height:100%;border-radius:6px;background:var(--grad);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.fillb.w{background:linear-gradient(90deg,#F59E0B,#EF4444)}
+
+/* status bar */
+.status{display:flex;align-items:center;gap:18px;padding:0 16px;background:var(--bg2);
+  border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
+.status .s{display:flex;align-items:center;gap:7px}
+.status svg{width:13px;height:13px}
+.status .sp{flex:1}
+.status b{color:var(--tx2);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* FAB */
+.fab{position:fixed;right:26px;bottom:44px;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:13px 18px 13px 15px;border-radius:30px;background:var(--grad);color:#fff;font-weight:600;
+  font-size:13.5px;box-shadow:0 14px 34px -8px rgba(37,99,235,.7);transition:.18s}
+.fab:hover{transform:translateY(-2px) scale(1.02)}
+.fab svg{width:19px;height:19px}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:60;background:rgba(3,7,18,.6);backdrop-filter:blur(4px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.cmdk.open{display:flex}
+.cmd{width:min(600px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 30px 80px -20px #000;overflow:hidden;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(-8px) scale(.98);opacity:0}}
+.cmd-in{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cmd-in svg{width:19px;height:19px;color:var(--mut)}
+.cmd-in input{flex:1;background:none;border:0;outline:none;color:var(--tx);font-size:16px}
+.cmd-list{padding:8px;max-height:340px;overflow:auto}
+.cmd-g{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:9px 12px 5px}
+.cmd-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;font-size:13.5px;color:var(--tx2)}
+.cmd-i:hover,.cmd-i.on{background:var(--card2);color:#fff}
+.cmd-i svg{width:16px;height:16px;color:var(--acc)}
+.cmd-i .k{margin-left:auto;font-size:10.5px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="shell">
+  <!-- ===== TOP NAV ===== -->
+  <header class="nav">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l7 7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></div>
+      <div><b>ATLAS</b><span>Geospatial Intel</span></div>
+    </div>
+    <label class="search" for="gs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="gs" placeholder="Search satellites, AOIs, imagery, commands…">
+      <span class="kbd">⌘K</span>
+    </label>
+    <div class="nav-sp"></div>
+    <div class="nav-r">
+      <button class="ic" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
+      <button class="ic" title="Notifications"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+      <button class="ic" title="Help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+      <button class="ic" id="theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+      <div class="prof"><div class="av">SA</div><small><b>S. Tatari</b>Analyst · GHQ</small></div>
+    </div>
+  </header>
+
+  <!-- ===== BODY ===== -->
+  <div class="body" id="body">
+    <!-- SIDEBAR -->
+    <aside class="sb">
+      <div class="sb-lab">Main</div>
+      <a class="nl on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg><span>Live Map</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 7 8.5 2.5a2 2 0 0 0-3 0L2.5 5.5a2 2 0 0 0 0 3L7 13M13 7l4 4M13 7l-2 2m6 2 4.5 4.5a2 2 0 0 1 0 3l-3 3a2 2 0 0 1-3 0L11 17m6-6-2 2m-4 4-2-2"/></svg><span>Satellite Catalog</span></a>
+      <div class="sb-lab">Imagery</div>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="m21 15-5-5L5 21"/></svg><span>Optical Imagery</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span>SAR Imagery</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg><span>Layers &amp; Collections</span></a>
+      <div class="sb-lab">Analysis</div>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span>Change Detection</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span>Object Detection</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M5 12H2m20 0h-3M6.3 6.3 4 4m16 0-2.3 2.3M6.3 17.7 4 20m16 0-2.3-2.3"/><circle cx="12" cy="12" r="3.5"/></svg><span>AI Analysis</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 3 3 21M15 3h6v6M3 9V3h6"/></svg><span>Measurement</span></a>
+      <div class="sb-lab">Workspace</div>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Reports</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Downloads</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H7a1.6 1.6 0 0 0 1-1.5V1a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V7a1.6 1.6 0 0 0 1.5 1H23a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>Settings</span></a>
+      <button class="nl sb-toggle" id="sbToggle" title="Collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg><span>Collapse</span></button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="phead">
+        <div>
+          <h1>Operations Dashboard</h1>
+          <p>Pakistan airspace surveillance · 15-day window 07–21 Jul 2026 · SGP4 propagator</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span class="live"><span class="pulse"></span>LIVE · 12:17 PKT</span>
+          <div class="seg"><button>24 h</button><button class="on">15 d</button><button>30 d</button></div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid kpis">
+        <div class="card kpi">
+          <div class="top">Available Satellites<span class="bi" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></span></div>
+          <div class="val tnum" data-c="587">0</div>
+          <div class="sub"><span class="chip up">+55</span><span class="mut">this cycle</span></div>
+          <canvas class="spark" data-spark="560,566,563,571,575,579,584,587" data-col="#06B6D4"></canvas>
+        </div>
+        <div class="card kpi">
+          <div class="top">Today's Acquisitions<span class="bi" style="color:var(--sec)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 9 18 0M8 4v5"/></svg></span></div>
+          <div class="val tnum" data-c="1284">0</div>
+          <div class="sub"><span class="chip up">+8.2%</span><span class="mut">vs yesterday</span></div>
+          <canvas class="spark" data-spark="900,1010,980,1120,1050,1180,1220,1284" data-col="#3B82F6"></canvas>
+        </div>
+        <div class="card kpi">
+          <div class="top">Processing Jobs<span class="bi" style="color:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.07-5.07-2.83 2.83M9.76 14.24l-2.83 2.83m0-10.14 2.83 2.83m4.48 4.48 2.83 2.83"/></svg></span></div>
+          <div class="val tnum" data-c="34">0</div>
+          <div class="sub"><span class="chip fl">18 active</span><span class="mut">16 queued</span></div>
+          <canvas class="spark" data-spark="20,28,24,40,32,38,30,34" data-col="#F59E0B"></canvas>
+        </div>
+        <div class="card kpi">
+          <div class="top">Passes Today<span class="bi" style="color:var(--pri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><circle cx="12" cy="12" r="2"/><path d="M12 12 20 5"/></svg></span></div>
+          <div class="val tnum" data-c="580">0</div>
+          <div class="sub"><span class="chip up">+12</span><span class="mut">3 over Pakistan now</span></div>
+          <canvas class="spark" data-spark="540,560,548,572,566,588,574,580" data-col="#2563EB"></canvas>
+        </div>
+        <div class="card kpi">
+          <div class="top">Blind Coverage<span class="bi" style="color:var(--bad)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg></span></div>
+          <div class="val tnum" data-c="18" data-suf="%">0</div>
+          <div class="sub"><span class="chip dn">−3%</span><span class="mut">unobserved / day</span></div>
+          <canvas class="spark" data-spark="26,24,25,22,21,20,19,18" data-col="#EF4444"></canvas>
+        </div>
+        <div class="card kpi">
+          <div class="top">Storage Used<span class="bi" style="color:var(--ok)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span></div>
+          <div class="val tnum" data-c="6.4" data-suf=" TB">0</div>
+          <div class="sub"><span class="chip fl">64%</span><span class="mut">of 10 TB</span></div>
+          <canvas class="spark" data-spark="4.1,4.6,5,5.3,5.7,6,6.2,6.4" data-col="#22C55E"></canvas>
+        </div>
+      </div>
+
+      <!-- ROW 2: area chart / donut / map -->
+      <div class="grid row2">
+        <div class="card ch">
+          <div class="ch-h"><h3>Satellite Passes Over Pakistan</h3><span class="mut">15-day forecast · daily</span></div>
+          <canvas id="area" height="220"></canvas>
+          <div class="legend">
+            <div><span class="sw" style="background:#2563EB"></span>Total passes</div>
+            <div><span class="sw" style="background:#06B6D4"></span>Over-flight (in-box)</div>
+            <div><span class="sw" style="background:#94A3B8"></span>Tilt-range</div>
+          </div>
+        </div>
+        <div class="card ch">
+          <div class="ch-h"><h3>Fleet by Sensor</h3></div>
+          <div class="donut-wrap">
+            <div class="donut-c"><canvas id="donut" width="150" height="150"></canvas>
+              <div class="donut-mid"><b class="tnum">587</b><small>Satellites</small></div>
+            </div>
+            <div class="dleg">
+              <div class="li"><span class="l"><span class="sw" style="background:#38BDF8"></span>Optical</span><b class="tnum">468</b></div>
+              <div class="li"><span class="l"><span class="sw" style="background:#A78BFA"></span>SAR</span><b class="tnum">117</b></div>
+              <div class="li"><span class="l"><span class="sw" style="background:#F87171"></span>Military</span><b class="tnum">2</b></div>
+              <div class="li" style="border-top:1px solid var(--line);padding-top:11px;color:var(--mut)"><span class="l">Added this cycle</span><b class="tnum" style="color:var(--ok)">+55</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card map-card">
+          <div class="map-head"><h3>Live AOI · Pakistan</h3><span class="aoi-tag">23–37°N · 60–78°E</span></div>
+          <canvas id="map" width="520" height="260"></canvas>
+          <div class="mtool" style="position:absolute;top:52px;right:14px;z-index:3">
+            <button title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+            <button title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg></button>
+          </div>
+          <div class="map-foot"><span><b style="color:#fff">3</b> over box · <b style="color:#fff">14</b> in tilt-range</span><span>SGP4 · UTC 07:17</span></div>
+        </div>
+      </div>
+
+      <!-- ROW 3: timeline / passes / imagery+storage -->
+      <div class="grid row3">
+        <div class="card">
+          <div class="sec-h"><h3>Recent Activity</h3><a class="link">View all</a></div>
+          <div class="tl">
+            <div class="tli"><span class="tdot" style="background:#22C55E"></span><div class="tx"><b>55 satellites added</b> — WorldView Legion, QPS-SAR, Umbra, Satellogic verified live on Space-Track.</div><time>2m</time></div>
+            <div class="tli"><span class="tdot" style="background:#06B6D4"></span><div class="tx"><b>Forecast regenerated</b> — 15-day window rebuilt, 587 sats propagated.</div><time>6m</time></div>
+            <div class="tli"><span class="tdot" style="background:#3B82F6"></span><div class="tx"><b>TLE refresh</b> — 80 of 88 military TLEs pulled from Space-Track.</div><time>18m</time></div>
+            <div class="tli"><span class="tdot" style="background:#F59E0B"></span><div class="tx"><b>Blind-window alert</b> — 27 min gap over northern AOI at 02:14 PKT.</div><time>1h</time></div>
+            <div class="tli"><span class="tdot" style="background:#94A3B8"></span><div class="tx"><b>Report exported</b> — Fleet Summary v3 (PDF) generated.</div><time>3h</time></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-h"><h3>Upcoming Passes</h3><a class="link">Open tracker</a></div>
+          <div class="passes">
+            <div class="prow"><div class="psat"><span class="pflag">🇨🇳</span><div><div class="nm">YAOGAN-42 01</div><div class="op">CNSA · optical recon</div></div></div><span class="tag t-mil">MIL</span><div class="peta tnum">1h 34m<small>13:51 · 32°</small></div></div>
+            <div class="prow"><div class="psat"><span class="pflag">🇺🇸</span><div><div class="nm">WorldView Legion 3</div><div class="op">Maxar · 0.30 m</div></div></div><span class="tag t-opt">OPT</span><div class="peta tnum">2h 08m<small>14:25 · 61°</small></div></div>
+            <div class="prow"><div class="psat"><span class="pflag">🇯🇵</span><div><div class="nm">QPS-SAR-12 Kushinada</div><div class="op">iQPS · 0.46 m SAR</div></div></div><span class="tag t-sar">SAR</span><div class="peta tnum">3h 41m<small>15:58 · 47°</small></div></div>
+            <div class="prow"><div class="psat"><span class="pflag">🇺🇸</span><div><div class="nm">Umbra-11</div><div class="op">Umbra Lab · 0.25 m SAR</div></div></div><span class="tag t-sar">SAR</span><div class="peta tnum">5h 02m<small>17:19 · 28°</small></div></div>
+            <div class="prow"><div class="psat"><span class="pflag">🇮🇳</span><div><div class="nm">CARTOSAT-3</div><div class="op">ISRO · 0.25 m</div></div></div><span class="tag t-opt">OPT</span><div class="peta tnum">6h 30m<small>18:47 · 78°</small></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-h"><h3>Latest Imagery</h3><a class="link">Gallery</a></div>
+          <div class="imgs">
+            <div class="thumb" style="background:linear-gradient(135deg,#1e3a5f,#0e7c86)"><span class="lv">L2A</span><span class="m">Karachi Port<small>Legion 3 · 0.3 m</small></span></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#3b2f5e,#7c3aed)"><span class="lv">SAR</span><span class="m">Skardu<small>QPS-SAR · 0.46 m</small></span></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#1f2937,#0891b2)"><span class="lv">L1C</span><span class="m">Gwadar<small>Cartosat-3</small></span></div>
+            <div class="thumb" style="background:linear-gradient(135deg,#422006,#b45309)"><span class="lv">NDVI</span><span class="m">Indus Delta<small>NuSat-44</small></span></div>
+          </div>
+          <div class="bars">
+            <div class="bar"><div class="bh"><span class="mut">Task queue</span><b>18 / 34</b></div><div class="track"><div class="fillb" data-w="53"></div></div></div>
+            <div class="bar"><div class="bh"><span class="mut">Storage</span><b>6.4 / 10 TB</b></div><div class="track"><div class="fillb w" data-w="64"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- STATUS BAR -->
+  <footer class="status">
+    <span class="s"><span class="pulse" style="width:7px;height:7px"></span>Backend <b>online</b></span>
+    <span class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>UTC <b>07:17:42</b> · PKT <b>12:17:42</b></span>
+    <span class="s">Propagator <b>SGP4</b></span>
+    <span class="s">Fleet <b>587</b> · Live <b>585</b></span>
+    <span class="sp"></span>
+    <span class="s">Source <b>Space-Track + CelesTrak</b></span>
+    <span class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a7 7 0 0 1 14 0M8.5 15.5a3.5 3.5 0 0 1 7 0M12 19h.01"/></svg>Synced <b>2m ago</b></span>
+  </footer>
+</div>
+
+<button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.6L19.5 10l-4.6 3.4L16.5 19 12 15.7 7.5 19l1.6-5.6L4.5 10l5.6-1.4z"/></svg>Ask ATLAS AI</button>
+
+<!-- COMMAND PALETTE -->
+<div class="cmdk" id="cmdk">
+  <div class="cmd">
+    <div class="cmd-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input placeholder="Type a command or search…" id="cmdInput"><span class="kbd">ESC</span></div>
+    <div class="cmd-list">
+      <div class="cmd-g">Quick actions</div>
+      <div class="cmd-i on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><circle cx="12" cy="12" r="2"/></svg>Track a satellite over Pakistan<span class="k">↵</span></div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m21 15-5-5L5 21"/></svg>New tasking request</div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v6h6M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/></svg>Generate coverage report</div>
+      <div class="cmd-g">Navigate</div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/></svg>Live Map</div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>SAR Imagery</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+  // animated counters
+  document.querySelectorAll('[data-c]').forEach(function(el){
+    var end=parseFloat(el.dataset.c),suf=el.dataset.suf||'',dec=(end%1!==0)?1:0,t0=null,dur=900;
+    if(reduce){el.textContent=end.toFixed(dec)+suf;return;}
+    function step(ts){t0=t0||ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=(end*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
+  // progress bars
+  setTimeout(function(){document.querySelectorAll('.fillb').forEach(function(b){b.style.width=b.dataset.w+'%'});},150);
+
+  // sparklines
+  function line(cv,pts,col,fill){
+    var dpr=devicePixelRatio||1,w=cv.clientWidth||120,h=cv.clientHeight||34;
+    cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);
+    var mn=Math.min.apply(0,pts),mx=Math.max.apply(0,pts),pad=3;
+    function X(i){return i/(pts.length-1)*w}
+    function Y(v){return h-pad-(v-mn)/((mx-mn)||1)*(h-pad*2)}
+    if(fill){var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');
+      c.beginPath();c.moveTo(0,h);pts.forEach(function(v,i){c.lineTo(X(i),Y(v))});c.lineTo(w,h);c.closePath();c.fillStyle=g;c.fill();}
+    c.beginPath();pts.forEach(function(v,i){i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v))});
+    c.strokeStyle=col;c.lineWidth=1.8;c.lineJoin='round';c.stroke();
+    c.beginPath();c.arc(X(pts.length-1),Y(pts[pts.length-1]),2.4,0,7);c.fillStyle=col;c.fill();
+  }
+  document.querySelectorAll('.spark').forEach(function(cv){
+    line(cv,cv.dataset.spark.split(',').map(Number),cv.dataset.col,true);
+  });
+
+  // area chart
+  (function(){
+    var cv=document.getElementById('area');if(!cv)return;
+    var dpr=devicePixelRatio||1,w=cv.clientWidth,h=220;cv.width=w*dpr;cv.height=h*dpr;
+    var c=cv.getContext('2d');c.scale(dpr,dpr);
+    var total=[562,571,558,584,596,573,588,601,579,592,566,585,574,590,583];
+    var box=total.map(function(v){return Math.round(v*0.42)});
+    var days=['7','8','9','10','11','12','13','14','15','16','17','18','19','20','21'];
+    var pad=26,gx=8,mx=Math.max.apply(0,total)*1.1,plotH=h-pad;
+    function X(i){return gx+i/(total.length-1)*(w-gx*2)}
+    function Y(v){return plotH-v/mx*(plotH-8)}
+    // grid
+    c.strokeStyle=css('--line');c.lineWidth=1;c.fillStyle=css('--mut');c.font='10px '+css('--f');
+    for(var g=0;g<=3;g++){var yy=plotH-g/3*(plotH-8);c.beginPath();c.moveTo(gx,yy);c.lineTo(w-gx,yy);c.stroke();
+      c.fillText(Math.round(g/3*mx),w-gx-24,yy-3);}
+    days.forEach(function(d,i){if(i%2===0)c.fillText(d,X(i)-3,h-6);});
+    function area(pts,col,a){var g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,col+(a||'40'));g.addColorStop(1,col+'00');
+      c.beginPath();c.moveTo(X(0),plotH);pts.forEach(function(v,i){c.lineTo(X(i),Y(v))});c.lineTo(X(pts.length-1),plotH);c.closePath();c.fillStyle=g;c.fill();
+      c.beginPath();pts.forEach(function(v,i){i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v))});c.strokeStyle=col;c.lineWidth=2.2;c.lineJoin='round';c.stroke();}
+    var prog={v:0};
+    function draw(k){c.clearRect(0,0,w,h);
+      c.strokeStyle=css('--line');for(var g=0;g<=3;g++){var yy=plotH-g/3*(plotH-8);c.beginPath();c.moveTo(gx,yy);c.lineTo(w-gx,yy);c.stroke();}
+      c.fillStyle=css('--mut');days.forEach(function(d,i){if(i%2===0)c.fillText(d,X(i)-3,h-6)});
+      area(total.map(function(v){return v*k}),'#2563EB','45');
+      area(box.map(function(v){return v*k}),'#06B6D4','40');
+    }
+    if(reduce){draw(1);return;}
+    var t0=null;requestAnimationFrame(function s(ts){t0=t0||ts;var p=Math.min((ts-t0)/900,1);draw(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(s);});
+  })();
+
+  // donut
+  (function(){
+    var cv=document.getElementById('donut');if(!cv)return;var dpr=devicePixelRatio||1;
+    cv.width=150*dpr;cv.height=150*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);
+    var data=[[468,'#38BDF8'],[117,'#A78BFA'],[2,'#F87171']],tot=587,cx=75,cy=75,R=60,th=15;
+    function draw(k){c.clearRect(0,0,150,150);var a=-Math.PI/2;
+      data.forEach(function(d){var ang=d[0]/tot*Math.PI*2*k;c.beginPath();c.arc(cx,cy,R,a,a+ang);
+        c.strokeStyle=d[1];c.lineWidth=th;c.lineCap='round';c.stroke();a+=ang+0.05;});}
+    if(reduce){draw(1);return;}
+    var t0=null;requestAnimationFrame(function s(ts){t0=t0||ts;var p=Math.min((ts-t0)/1000,1);draw(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(s);});
+  })();
+
+  // mini map
+  (function(){
+    var cv=document.getElementById('map');if(!cv)return;var dpr=devicePixelRatio||1,w=520,h=260;
+    cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);
+    c.fillStyle='#0a1526';c.fillRect(0,0,w,h);
+    // graticule
+    c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=1;
+    for(var x=0;x<w;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}
+    for(var y=0;y<h;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}
+    // stylised landmass blob
+    c.fillStyle='rgba(37,99,235,.10)';c.strokeStyle='rgba(59,130,246,.35)';c.lineWidth=1.4;
+    c.beginPath();c.moveTo(150,60);c.bezierCurveTo(230,40,330,70,360,120);c.bezierCurveTo(380,160,320,210,250,205);
+    c.bezierCurveTo(180,200,120,170,130,120);c.bezierCurveTo(134,90,140,70,150,60);c.closePath();c.fill();c.stroke();
+    // AOI box
+    c.setLineDash([6,4]);c.strokeStyle='#06B6D4';c.lineWidth=1.5;c.strokeRect(160,80,150,105);c.setLineDash([]);
+    c.fillStyle='rgba(6,182,212,.06)';c.fillRect(160,80,150,105);
+    // satellites
+    var sats=[[200,120,'#38BDF8'],[255,150,'#A78BFA'],[290,100,'#38BDF8'],[175,165,'#F87171'],
+      [230,95,'#38BDF8'],[310,140,'#A78BFA'],[130,200,'#38BDF8'],[400,70,'#38BDF8'],[420,180,'#A78BFA'],[90,90,'#38BDF8']];
+    sats.forEach(function(s,i){var over=s[0]>160&&s[0]<310&&s[1]>80&&s[1]<185;
+      c.beginPath();c.arc(s[0],s[1],over?4.5:3,0,7);c.fillStyle=s[2];c.fill();
+      if(over){c.beginPath();c.arc(s[0],s[1],9,0,7);c.strokeStyle=s[2]+'66';c.lineWidth=1.2;c.stroke();}
+    });
+    // ground track
+    c.strokeStyle='rgba(6,182,212,.5)';c.lineWidth=1.4;c.setLineDash([3,3]);
+    c.beginPath();c.moveTo(60,210);c.quadraticCurveTo(240,60,460,150);c.stroke();c.setLineDash([]);
+  })();
+
+  // interactions
+  document.getElementById('sbToggle').onclick=function(){document.getElementById('body').classList.toggle('collapsed');};
+  document.getElementById('theme').onclick=function(){document.body.classList.toggle('light');
+    // repaint charts on theme change
+    setTimeout(function(){location.hash='';},0);};
+  var cmdk=document.getElementById('cmdk');
+  function openK(o){cmdk.classList.toggle('open',o);if(o)setTimeout(function(){document.getElementById('cmdInput').focus()},30);}
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openK(!cmdk.classList.contains('open'));}
+    if(e.key==='Escape')openK(false);
+  });
+  document.querySelector('.search').addEventListener('click',function(){openK(true);});
+  cmdk.addEventListener('click',function(e){if(e.target===cmdk)openK(false);});
+  document.getElementById('fab').onclick=function(){alert('AI Assistant panel would slide in here — natural-language tasking, scene interpretation, and satellite recommendations.');};
+})();
+</script>
+
+<script src="./ui_qa.js"></script>
+</body>
+</html>

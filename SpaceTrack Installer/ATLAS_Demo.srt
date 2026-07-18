@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:08,730
+ATLAS — every spy satellite over Pakistan, on one screen
+
+2
+00:00:09,330 --> 00:00:22,668
+Foreign cameras photograph Pakistan every day — India, China, USA, Israel
+
+3
+00:00:23,268 --> 00:00:31,950
+The data is public — but buried in raw numbers, and ignored
+
+4
+00:00:32,550 --> 00:00:44,177
+ATLAS locks onto the 40 cameras that can actually see the ground
+
+5
+00:00:44,777 --> 00:00:53,975
+It predicts every pass over Pakistan, 15 days ahead
+
+6
+00:00:54,575 --> 00:01:08,588
+Red = blind (safe).  Green = a satellite is watching.  Move during the red.
+
+7
+00:01:09,188 --> 00:01:21,845
+One click prints a wall chart for any country
+
+8
+00:01:22,445 --> 00:01:33,168
+If a hostile satellite changes orbit, ATLAS warns you instantly
+
+9
+00:01:33,768 --> 00:01:49,440
+Hybrid: hourly online TLE fetch + offline cache.  Free.  Any Windows PC.  Ready today.
+
+10
+00:01:50,040 --> 00:01:54,359
+ATLAS — built by TATARI, for Pakistan
+
+11
+00:01:54,959 --> 00:02:07,262
+Nothing crosses Pakistan's skies unseen — our watch never sleeps

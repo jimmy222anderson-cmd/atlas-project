@@ -1,0 +1,721 @@
+{
+"Alsat-2A": {
+"norads": [
+"36798"
+],
+"conf": "exact"
+},
+"Alsat-2B": {
+"norads": [
+"41786"
+],
+"conf": "exact"
+},
+"Alsat-3A": {
+"norads": [
+"67474"
+],
+"conf": "exact"
+},
+"Balkan-1": {
+"norads": [
+"62611"
+],
+"conf": "exact"
+},
+"RADARSAT-2": {
+"norads": [
+"32382"
+],
+"conf": "exact"
+},
+"GAOFEN-1": {
+"norads": [
+"39150"
+],
+"conf": "exact"
+},
+"GAOFEN-2": {
+"norads": [
+"40118"
+],
+"conf": "exact"
+},
+"GAOFEN-3": {
+"norads": [
+"41727"
+],
+"conf": "exact"
+},
+"GAOFEN-3-02": {
+"norads": [
+"49495"
+],
+"conf": "exact"
+},
+"GAOFEN-3-03": {
+"norads": [
+"52200"
+],
+"conf": "exact"
+},
+"GAOFEN-6": {
+"norads": [
+"43484"
+],
+"conf": "exact"
+},
+"GAOFEN-7": {
+"norads": [
+"44703"
+],
+"conf": "exact"
+},
+"GAOFEN-8": {
+"norads": [
+"40701"
+],
+"conf": "exact"
+},
+"Gaofen 9-02": {
+"norads": [
+"45625"
+],
+"conf": "exact"
+},
+"Gaofen 11-02": {
+"norads": [
+"46396"
+],
+"conf": "exact"
+},
+"Gaofen 11-03": {
+"norads": [
+"49492"
+],
+"conf": "exact"
+},
+"Gaofen 11-04": {
+"norads": [
+"54818"
+],
+"conf": "exact"
+},
+"Beijing-1": {
+"norads": [
+"28890"
+],
+"conf": "exact"
+},
+"Jilin-1": {
+"norads": [
+"40961"
+],
+"conf": "exact"
+},
+"Jiling-1-03": {
+"norads": [
+"41914"
+],
+"conf": "exact"
+},
+"Jiling-1-04": {
+"norads": [
+"43022"
+],
+"conf": "exact"
+},
+"Jiling-1-05": {
+"norads": [
+"43023"
+],
+"conf": "exact"
+},
+"Jiling-1-06": {
+"norads": [
+"43024"
+],
+"conf": "exact"
+},
+"Jiling-1-07": {
+"norads": [
+"43159"
+],
+"conf": "exact"
+},
+"Jiling-1-08": {
+"norads": [
+"43160"
+],
+"conf": "exact"
+},
+"Yaogan-8": {
+"norads": [
+"36121"
+],
+"conf": "exact"
+},
+"Yaogan-10": {
+"norads": [
+"36834"
+],
+"conf": "exact"
+},
+"Yaogan-11": {
+"norads": [
+"37165"
+],
+"conf": "exact"
+},
+"Yaogan-12": {
+"norads": [
+"37875"
+],
+"conf": "exact"
+},
+"Yaogan-14": {
+"norads": [
+"38257"
+],
+"conf": "exact"
+},
+"Yaogan-15": {
+"norads": [
+"38354"
+],
+"conf": "exact"
+},
+"Yaogan-19": {
+"norads": [
+"39410"
+],
+"conf": "exact"
+},
+"Yaogan-21": {
+"norads": [
+"40143"
+],
+"conf": "exact"
+},
+"Yaogan-22": {
+"norads": [
+"40275"
+],
+"conf": "exact"
+},
+"Yaogan-24": {
+"norads": [
+"40310"
+],
+"conf": "exact"
+},
+"Yaogan-26": {
+"norads": [
+"40362"
+],
+"conf": "exact"
+},
+"Yaogan-27": {
+"norads": [
+"40878"
+],
+"conf": "exact"
+},
+"Yaogan-28": {
+"norads": [
+"41026"
+],
+"conf": "exact"
+},
+"Yaogan-29": {
+"norads": [
+"41038"
+],
+"conf": "exact"
+},
+"Yaogan-33 03": {
+"norads": [
+"57797"
+],
+"conf": "exact"
+},
+"Yaogan-33 04": {
+"norads": [
+"57958"
+],
+"conf": "exact"
+},
+"GAOFEN-1-02": {
+"norads": [
+"43259"
+],
+"conf": "exact"
+},
+"GAOFEN-1-03": {
+"norads": [
+"43260"
+],
+"conf": "exact"
+},
+"GAOFEN-1-04": {
+"norads": [
+"43262"
+],
+"conf": "exact"
+},
+"Jilin-1 Gaofen-2A": {
+"norads": [
+"44777"
+],
+"conf": "exact"
+},
+"Jilin-1 Gaofen-2B": {
+"norads": [
+"44836"
+],
+"conf": "exact"
+},
+"Jilin-1 Gaofen-3A": {
+"norads": [
+"44312"
+],
+"conf": "exact"
+},
+"Jilin-1 Gaofen-02D": {
+"norads": [
+"49256"
+],
+"conf": "exact"
+},
+"Jilin-1 Kuanfu-01C": {
+"norads": [
+"52443"
+],
+"conf": "exact"
+},
+"SuperView-Neo-1-01": {
+"norads": [
+"52320"
+],
+"conf": "exact"
+},
+"SuperView-Neo-1-02": {
+"norads": [
+"52322"
+],
+"conf": "exact"
+},
+"SuperView-Neo-2-01": {
+"norads": [
+"53128"
+],
+"conf": "exact"
+},
+"SuperView-Neo 3-01": {
+"norads": [
+"59510"
+],
+"conf": "exact"
+},
+"Beijing-3B": {
+"norads": [
+"53587"
+],
+"conf": "exact"
+},
+"Yaogan 45": {
+"norads": [
+"65563"
+],
+"conf": "exact"
+},
+"Jilin-1 Kuanfu-02B (1-6)": {
+"norads": [
+"61189",
+"61190",
+"61191",
+"61192",
+"61193",
+"61194"
+],
+"conf": "constellation"
+},
+"TIANHUI 7": {
+"norads": [
+"67300"
+],
+"conf": "exact"
+},
+"SENTINEL-1A": {
+"norads": [
+"39634"
+],
+"conf": "exact"
+},
+"SPOT-6": {
+"norads": [
+"38755"
+],
+"conf": "exact"
+},
+"Pleiades-1A": {
+"norads": [
+"38012"
+],
+"conf": "exact"
+},
+"PLEIADES-NEO 3": {
+"norads": [
+"48268"
+],
+"conf": "exact"
+},
+"TerraSAR-X": {
+"norads": [
+"31698"
+],
+"conf": "exact"
+},
+"Sar-Lupe-2": {
+"norads": [
+"31797"
+],
+"conf": "exact"
+},
+"Cartosat-2A": {
+"norads": [
+"32783"
+],
+"conf": "exact"
+},
+"CARTOSAT – 2B": {
+"norads": [
+"36795"
+],
+"conf": "exact"
+},
+"CARTOSAT – 2C": {
+"norads": [
+"41599"
+],
+"conf": "exact"
+},
+"CARTOSAT – 2D": {
+"norads": [
+"41948"
+],
+"conf": "exact"
+},
+"CARTOSAT – 2E": {
+"norads": [
+"42767"
+],
+"conf": "exact"
+},
+"CARTOSAT – 2F": {
+"norads": [
+"43111"
+],
+"conf": "exact"
+},
+"CARTOSAT-3": {
+"norads": [
+"44804"
+],
+"conf": "exact"
+},
+"Resourcesat-02": {
+"norads": [
+"37387"
+],
+"conf": "exact"
+},
+"Resourcesat-2A": {
+"norads": [
+"41877"
+],
+"conf": "exact"
+},
+"AFR-1": {
+"norads": [
+"56964"
+],
+"conf": "exact"
+},
+"TSAT-1A": {
+"norads": [
+"59442"
+],
+"conf": "exact"
+},
+"NISAR": {
+"norads": [
+"65053"
+],
+"conf": "exact"
+},
+"LEAP-1": {
+"norads": [
+"65321"
+],
+"conf": "exact"
+},
+"Khayyam": {
+"norads": [
+"53370"
+],
+"conf": "exact"
+},
+"EROS-C3": {
+"norads": [
+"54880"
+],
+"conf": "exact"
+},
+"PRISMA": {
+"norads": [
+"44072"
+],
+"conf": "exact"
+},
+"IRIDE-MS2-HEO 1": {
+"norads": [
+"62697"
+],
+"conf": "exact"
+},
+"ALOS-2": {
+"norads": [
+"39766"
+],
+"conf": "exact"
+},
+"Hodoyoshi 4": {
+"norads": [
+"40011"
+],
+"conf": "exact"
+},
+"Rising-2": {
+"norads": [
+"39769"
+],
+"conf": "exact"
+},
+"GRUS-1A": {
+"norads": [
+"43890"
+],
+"conf": "exact"
+},
+"KAZEOSAT-1": {
+"norads": [
+"39731"
+],
+"conf": "exact"
+},
+"Mohammed VI-A": {
+"norads": [
+"43005"
+],
+"conf": "exact"
+},
+"Mohammed VI-B": {
+"norads": [
+"43717"
+],
+"conf": "exact"
+},
+"Nigeriasat-2": {
+"norads": [
+"37789"
+],
+"conf": "exact"
+},
+"PeruSat-1": {
+"norads": [
+"41770"
+],
+"conf": "exact"
+},
+"Diwata-2B": {
+"norads": [
+"43678"
+],
+"conf": "exact"
+},
+"Nemo-HD": {
+"norads": [
+"46277"
+],
+"conf": "exact"
+},
+"DEIMOS-2": {
+"norads": [
+"40013"
+],
+"conf": "exact"
+},
+"HORACIO": {
+"norads": [
+"59098"
+],
+"conf": "exact"
+},
+"GARAI-A": {
+"norads": [
+"62635"
+],
+"conf": "exact"
+},
+"KOMPSAT-3A": {
+"norads": [
+"40536"
+],
+"conf": "exact"
+},
+"CAS500-1": {
+"norads": [
+"47932"
+],
+"conf": "exact"
+},
+"Observer 1A": {
+"norads": [
+"58323"
+],
+"conf": "exact"
+},
+"NEONSAT-1A": {
+"norads": [
+"67614"
+],
+"conf": "exact"
+},
+"EOS-SAT-1": {
+"norads": [
+"55053"
+],
+"conf": "exact"
+},
+"KANOPUS-V-IK": {
+"norads": [
+"42825"
+],
+"conf": "exact"
+},
+"KANOPUS-V3": {
+"norads": [
+"43180"
+],
+"conf": "exact"
+},
+"KANOPUS-V4": {
+"norads": [
+"43181"
+],
+"conf": "exact"
+},
+"KANOPUS-V5": {
+"norads": [
+"43876"
+],
+"conf": "exact"
+},
+"KANOPUS-V6": {
+"norads": [
+"43877"
+],
+"conf": "exact"
+},
+"Resurs - P4": {
+"norads": [
+"59371"
+],
+"conf": "exact"
+},
+"FORMOSAT-5": {
+"norads": [
+"42920"
+],
+"conf": "exact"
+},
+"FORMOSAT – 8A": {
+"norads": [
+"66666"
+],
+"conf": "exact"
+},
+"GOKTURK-1A": {
+"norads": [
+"41875"
+],
+"conf": "exact"
+},
+"iMECE": {
+"norads": [
+"56178"
+],
+"conf": "exact"
+},
+"DUBAISAT-1": {
+"norads": [
+"35682"
+],
+"conf": "exact"
+},
+"DUBAISAT-2": {
+"norads": [
+"39419"
+],
+"conf": "exact"
+},
+"KhalifaSat": {
+"norads": [
+"43676"
+],
+"conf": "exact"
+},
+"Falcon Eye-2": {
+"norads": [
+"47226"
+],
+"conf": "exact"
+},
+"ETV-A1": {
+"norads": [
+"51060"
+],
+"conf": "exact"
+},
+"VRSS-1": {
+"norads": [
+"38782"
+],
+"conf": "exact"
+},
+"VRSS-2": {
+"norads": [
+"42954"
+],
+"conf": "exact"
+},
+"SKYSAT-C1": {
+"norads": [
+"41601"
+],
+"conf": "exact"
+},
+"PathFinder-1": {
+"norads": [
+"41787"
+],
+"conf": "exact"
+},
+"CLARITY-1": {
+"norads": [
+"63227"
+],
+"conf": "exact"
+}
+}

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>ATLAS — Space Intelligence (Calm)</title>
+<style>
+:root{
+  --bg:#090B12; --bg2:#0F172A; --card:#111827; --card2:#151d2e;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.045);
+  --acc:#00D4FF; --blue:#3B82F6; --grn:#22C55E; --pur:#8B5CF6; --org:#F59E0B; --red:#EF4444;
+  --tx:#FFFFFF; --tx2:#A1A1AA; --tx3:#6B7280;
+  --r:16px; --r2:12px;
+  --sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.5);
+  --sbw:230px;
+  --f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+.light{
+  --bg:#F4F5F7; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#F7F8FA;
+  --line:rgba(9,11,18,.09); --line2:rgba(9,11,18,.05);
+  --tx:#0B1220; --tx2:#5A5F6B; --tx3:#8A8F99;
+  --sh:0 1px 2px rgba(16,24,40,.06),0 10px 26px -16px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--f);font-size:14px;
+  line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden;font-weight:400}
+.tnum{font-variant-numeric:tabular-nums}
+.mut{color:var(--tx2)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+::selection{background:rgba(0,212,255,.25)}
+.shell{display:grid;grid-template-rows:60px 1fr 32px;height:100vh}
+
+/* NAV */
+.nav{display:flex;align-items:center;gap:18px;padding:0 20px;background:var(--bg);
+  border-bottom:1px solid var(--line);z-index:20}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center}
+.logo svg{width:18px;height:18px;color:var(--acc)}
+.brand b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.brand .ws{font-size:11px;color:var(--tx2);font-weight:500;padding:3px 8px;border:1px solid var(--line);
+  border-radius:7px;margin-left:4px}
+.search{flex:1;max-width:600px;display:flex;align-items:center;gap:11px;height:40px;padding:0 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:11px;color:var(--tx2);transition:.16s;cursor:text}
+.search:hover{border-color:rgba(255,255,255,.16)}
+.search svg{width:16px;height:16px;flex:none}
+.search span.ph{flex:1;font-size:13.5px}
+.kbd{font-size:11px;color:var(--tx2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--bg)}
+.nav-sp{flex:1}
+.nav-r{display:flex;align-items:center;gap:14px}
+.clock{font-size:12.5px;color:var(--tx2);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;
+  align-items:flex-end;line-height:1.25}
+.clock b{color:var(--tx);font-weight:600}
+.sig{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--grn);padding:5px 10px;
+  border:1px solid var(--line);border-radius:8px}
+.sig i{width:7px;height:7px;border-radius:50%;background:var(--grn);font-style:normal}
+.ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--tx2);position:relative;transition:.15s}
+.ic:hover{background:var(--card);color:var(--tx)}
+.ic svg{width:18px;height:18px}
+.dot{position:absolute;top:9px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.av{width:32px;height:32px;border-radius:9px;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--tx)}
+
+/* BODY */
+.body{display:grid;grid-template-columns:var(--sbw) 1fr;min-height:0}
+.body.collapsed{--sbw:64px}
+.sb{background:var(--bg);border-right:1px solid var(--line);padding:14px 12px;display:flex;
+  flex-direction:column;gap:1px;overflow-y:auto}
+.sb::-webkit-scrollbar{width:0}
+.nl{display:flex;align-items:center;gap:13px;padding:9px 11px;border-radius:10px;color:var(--tx2);
+  white-space:nowrap;transition:.13s;font-weight:500;font-size:13.5px}
+.nl svg{width:18px;height:18px;flex:none;stroke-width:1.7}
+.collapsed .nl span{display:none}
+.nl:hover{background:var(--card);color:var(--tx)}
+.nl.on{background:var(--card);color:var(--tx)}
+.nl.on svg{color:var(--acc)}
+.sb-div{height:1px;background:var(--line2);margin:10px 8px}
+.sb-toggle{margin-top:auto;color:var(--tx3);justify-content:center}
+
+/* MAIN */
+.main{overflow-y:auto;padding:26px 30px 44px}
+.main::-webkit-scrollbar{width:10px}
+.main::-webkit-scrollbar-thumb{background:var(--card);border-radius:8px;border:3px solid var(--bg)}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px;flex-wrap:wrap}
+.phead h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.phead p{margin:5px 0 0;color:var(--tx2);font-size:13.5px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{padding:7px 14px;border-radius:7px;font-size:12.5px;color:var(--tx2);font-weight:500}
+.seg button.on{background:var(--bg2);color:var(--tx);box-shadow:var(--sh)}
+
+.grid{display:grid;gap:18px}
+.kpis{grid-template-columns:repeat(5,1fr);margin-bottom:18px}
+@media(max-width:1500px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.kpi{padding:18px 18px 14px;transition:.18s}
+.kpi:hover{transform:translateY(-3px)}
+.kpi .top{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.kpi .bi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line)}
+.kpi .bi svg{width:18px;height:18px;stroke-width:1.8}
+.kpi .lab{font-size:12.5px;color:var(--tx2);font-weight:500}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.kpi .rowb{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.trend{font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
+.trend.up{color:var(--grn)} .trend.dn{color:var(--red)} .trend.fl{color:var(--tx2)}
+.trend svg{width:13px;height:13px}
+.kspark{width:82px;height:30px}
+.stat{font-size:11px;color:var(--tx2);display:flex;align-items:center;gap:6px}
+.stat i{width:6px;height:6px;border-radius:50%;font-style:normal}
+
+.cols{grid-template-columns:1.75fr 1fr}
+@media(max-width:1200px){.cols{grid-template-columns:1fr}}
+.ch{padding:0}
+.ch-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px}
+.ch-h h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.ch-h .sub{font-size:12.5px;color:var(--tx2)}
+
+/* data grid */
+.tbar{display:flex;align-items:center;gap:10px;padding:0 20px 14px}
+.tin{flex:1;max-width:280px;display:flex;align-items:center;gap:8px;height:34px;padding:0 11px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:9px;color:var(--tx2)}
+.tin svg{width:14px;height:14px} .tin span{font-size:12.5px}
+.tchip{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);
+  border-radius:9px;font-size:12.5px;color:var(--tx2);background:var(--bg2)}
+.tchip:hover{color:var(--tx)} .tchip svg{width:14px;height:14px}
+.tchip.acc{color:var(--acc);border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.06)}
+.grid-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{position:sticky;top:0;background:var(--card);text-align:left;padding:11px 16px;
+  font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx2);
+  border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+thead th .cr{opacity:.4;margin-left:4px}
+thead th.act .cr{opacity:1;color:var(--acc)}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--line2);white-space:nowrap;color:var(--tx)}
+tbody tr{transition:.1s}
+tbody tr:hover{background:var(--card2)}
+tbody tr:last-child td{border-bottom:0}
+.sat{display:flex;align-items:center;gap:11px}
+.sat .fg{width:24px;height:24px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px}
+.sat b{font-weight:600;font-size:13px} .sat small{display:block;color:var(--tx3);font-size:11px}
+.chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:5px}
+.c-opt{color:#67E8F9;background:rgba(0,212,255,.1)} .c-sar{color:#C4B5FD;background:rgba(139,92,246,.13)}
+.c-mil{color:#FCA5A5;background:rgba(239,68,68,.11)}
+.dotc{width:6px;height:6px;border-radius:50%}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tx2)}
+.st i{width:7px;height:7px;border-radius:50%;font-style:normal}
+.tfoot{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;color:var(--tx2);font-size:12.5px}
+.pgs{display:flex;gap:4px}
+.pg{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);font-size:12.5px;color:var(--tx2)}
+.pg.on{background:var(--bg2);color:var(--tx);border-color:rgba(255,255,255,.15)}
+
+/* right column */
+.rc{display:flex;flex-direction:column;gap:18px}
+.tl-lanes{padding:6px 20px 20px}
+.lane{margin-top:16px}
+.lane .lh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;margin-bottom:8px}
+.lane .lh .l{display:flex;align-items:center;gap:8px;color:var(--tx2);font-weight:500}
+.lane .lh b{font-variant-numeric:tabular-nums;color:var(--tx)}
+.track{position:relative;height:26px;background:var(--bg2);border-radius:8px;border:1px solid var(--line2);overflow:hidden}
+.tick{position:absolute;top:5px;height:16px;width:3px;border-radius:2px;opacity:.85}
+.axis{display:flex;justify-content:space-between;font-size:10px;color:var(--tx3);margin-top:7px;font-variant-numeric:tabular-nums}
+.cty{padding:8px 20px 20px;display:flex;flex-direction:column;gap:15px}
+.cty .r{display:flex;align-items:center;gap:12px}
+.cty .fg{font-size:16px;width:22px;text-align:center}
+.cty .nm{font-size:13px;width:74px;color:var(--tx)}
+.cty .bar{flex:1;height:8px;border-radius:6px;background:var(--bg2);overflow:hidden}
+.cty .fill{height:100%;border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.cty .n{font-size:12.5px;color:var(--tx2);width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.insight{padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.insight .ii{width:36px;height:36px;border-radius:10px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);
+  display:grid;place-items:center;flex:none}
+.insight .ii svg{width:18px;height:18px;color:var(--acc)}
+.insight h4{margin:0 0 4px;font-size:13.5px;font-weight:600}
+.insight p{margin:0;font-size:12.5px;color:var(--tx2);line-height:1.5}
+
+/* status bar */
+.status{display:flex;align-items:center;gap:20px;padding:0 20px;background:var(--bg);
+  border-top:1px solid var(--line);font-size:11.5px;color:var(--tx2)}
+.status .s{display:flex;align-items:center;gap:7px} .status svg{width:13px;height:13px}
+.status b{color:var(--tx);font-variant-numeric:tabular-nums;font-weight:600} .status .sp{flex:1}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:60;background:rgba(3,7,18,.55);backdrop-filter:blur(3px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:15vh}
+.cmdk.open{display:flex}
+.cmd{width:min(580px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 30px 80px -20px #000;overflow:hidden;animation:pop .16s ease}
+@keyframes pop{from{transform:translateY(-6px);opacity:0}}
+.cmd-in{display:flex;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line)}
+.cmd-in svg{width:18px;height:18px;color:var(--tx2)} .cmd-in span{flex:1;font-size:15.5px;color:var(--tx2)}
+.cmd-list{padding:8px}
+.cmd-g{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);padding:9px 12px 5px}
+.cmd-i{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:13.5px;color:var(--tx2)}
+.cmd-i.on,.cmd-i:hover{background:var(--card2);color:var(--tx)}
+.cmd-i svg{width:16px;height:16px;color:var(--tx2)} .cmd-i.on svg{color:var(--acc)}
+.cmd-i .k{margin-left:auto;font-size:11px;color:var(--tx3)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="shell">
+  <!-- NAV -->
+  <header class="nav">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg></div>
+      <b>ATLAS</b><span class="ws">Space Command</span>
+    </div>
+    <div class="search" onclick="openK(true)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="ph">Search satellites, NORAD, COSPAR, operators…</span><span class="kbd">⌘K</span>
+    </div>
+    <div class="nav-sp"></div>
+    <div class="nav-r">
+      <div class="sig"><i></i>Signal nominal</div>
+      <div class="clock"><b>07:17:42 UTC</b><span>12:17:42 PKT</span></div>
+      <button class="ic"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+      <button class="ic" id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+      <div class="av">SA</div>
+    </div>
+  </header>
+
+  <div class="body" id="body">
+    <!-- SIDEBAR -->
+    <aside class="sb">
+      <a class="nl on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4m8-4v4"/></svg><span>15-Day Forecast</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/></svg><span>Satellites</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Countries</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12a10 10 0 0 1 20 0"/><circle cx="12" cy="12" r="2"/><path d="m12 12 7-4"/></svg><span>Live Tracking</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span>Timeline</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Charts</span></a>
+      <div class="sb-div"></div>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Reports</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12.5a7 7 0 0 1 14 0M8.5 15.5a3.5 3.5 0 0 1 7 0M12 19h.01"/></svg><span>Telemetry</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg><span>Analytics</span></a>
+      <div class="sb-div"></div>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 1.1-2.7H1a2 2 0 0 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H7a1.6 1.6 0 0 0 1-1.5V1a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V7a1.6 1.6 0 0 0 1.5 1H23a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>Settings</span></a>
+      <a class="nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg><span>Administration</span></a>
+      <button class="nl sb-toggle" id="sbToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6"/></svg><span>Collapse</span></button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="phead">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Pakistan airspace · 587 satellites tracked · 15-day window 07–21 Jul 2026</p>
+        </div>
+        <div class="seg"><button>Today</button><button class="on">15 days</button><button>30 days</button></div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid kpis">
+        <div class="card kpi">
+          <div class="top"><div class="bi" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/></svg></div><span class="lab">Satellites Tracked</span></div>
+          <div class="val tnum" data-c="587">0</div>
+          <div class="rowb"><span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg>+55 this cycle</span><canvas class="kspark" data-spark="520,528,532,540,566,575,585,587" data-col="#00D4FF"></canvas></div>
+        </div>
+        <div class="card kpi">
+          <div class="top"><div class="bi" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l7 7"/></svg></div><span class="lab">India Passes</span></div>
+          <div class="val tnum" data-c="636">0</div>
+          <div class="rowb"><span class="trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg>+12%</span><canvas class="kspark" data-spark="540,560,548,580,600,590,620,636" data-col="#3B82F6"></canvas></div>
+        </div>
+        <div class="card kpi">
+          <div class="top"><div class="bi" style="color:var(--pur)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg></div><span class="lab">SAR Passes</span></div>
+          <div class="val tnum" data-c="4712">0</div>
+          <div class="rowb"><span class="stat"><i style="background:var(--pur)"></i>Night capability</span><canvas class="kspark" data-spark="4000,4200,4100,4400,4550,4600,4680,4712" data-col="#8B5CF6"></canvas></div>
+        </div>
+        <div class="card kpi">
+          <div class="top"><div class="bi" style="color:var(--org)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg></div><span class="lab">Blind Time</span></div>
+          <div class="val tnum" data-c="62" data-suf=" h">0</div>
+          <div class="rowb"><span class="trend dn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>17% / window</span><canvas class="kspark" data-spark="72,70,68,66,65,64,63,62" data-col="#F59E0B"></canvas></div>
+        </div>
+        <div class="card kpi">
+          <div class="top"><div class="bi" style="color:var(--grn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><span class="lab">Other Countries</span></div>
+          <div class="val tnum" data-c="15813">0</div>
+          <div class="rowb"><span class="stat"><i style="background:var(--grn)"></i>Global coverage</span><canvas class="kspark" data-spark="14200,14600,14900,15100,15400,15600,15750,15813" data-col="#22C55E"></canvas></div>
+        </div>
+      </div>
+
+      <!-- MAIN GRID: data grid + right column -->
+      <div class="grid cols">
+        <div class="card ch">
+          <div class="ch-h"><h3>Satellite Catalog</h3><span class="sub">587 objects · live</span></div>
+          <div class="tbar">
+            <div class="tin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search catalog</span></div>
+            <button class="tchip acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filters · 2</button>
+            <button class="tchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>Columns</button>
+            <button class="tchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Export</button>
+          </div>
+          <div class="grid-wrap">
+            <table>
+              <thead><tr>
+                <th class="act">Satellite <span class="cr">▾</span></th>
+                <th>Country</th><th>Sensor</th><th>Res</th><th>Altitude</th>
+                <th>Status</th><th>Next Pass</th>
+              </tr></thead>
+              <tbody>
+                <tr><td><div class="sat"><span class="fg">🇺🇸</span><div><b>WorldView Legion 3</b><small>NORAD 60452 · Maxar</small></div></div></td><td class="mut">USA</td><td><span class="chip c-opt"><span class="dotc" style="background:#00D4FF"></span>Optical</span></td><td class="tnum">0.30 m</td><td class="tnum">508 km</td><td><span class="st"><i style="background:var(--grn)"></i>Operational</span></td><td class="tnum">14:25 PKT</td></tr>
+                <tr><td><div class="sat"><span class="fg">🇯🇵</span><div><b>QPS-SAR-12 Kushinada</b><small>NORAD 65116 · iQPS</small></div></div></td><td class="mut">Japan</td><td><span class="chip c-sar"><span class="dotc" style="background:#8B5CF6"></span>SAR</span></td><td class="tnum">0.46 m</td><td class="tnum">575 km</td><td><span class="st"><i style="background:var(--grn)"></i>Operational</span></td><td class="tnum">15:58 PKT</td></tr>
+                <tr><td><div class="sat"><span class="fg">🇮🇳</span><div><b>CARTOSAT-3</b><small>NORAD 44804 · ISRO</small></div></div></td><td class="mut">India</td><td><span class="chip c-opt"><span class="dotc" style="background:#00D4FF"></span>Optical</span></td><td class="tnum">0.25 m</td><td class="tnum">509 km</td><td><span class="st"><i style="background:var(--grn)"></i>Operational</span></td><td class="tnum">18:47 PKT</td></tr>
+                <tr><td><div class="sat"><span class="fg">🇺🇸</span><div><b>Umbra-11</b><small>NORAD 66748 · Umbra Lab</small></div></div></td><td class="mut">USA</td><td><span class="chip c-sar"><span class="dotc" style="background:#8B5CF6"></span>SAR</span></td><td class="tnum">0.25 m</td><td class="tnum">530 km</td><td><span class="st"><i style="background:var(--grn)"></i>Operational</span></td><td class="tnum">17:19 PKT</td></tr>
+                <tr><td><div class="sat"><span class="fg">🇨🇳</span><div><b>YAOGAN-42 01</b><small>NORAD 59171 · CNSA</small></div></div></td><td class="mut">China</td><td><span class="chip c-mil"><span class="dotc" style="background:#EF4444"></span>Military</span></td><td class="tnum">~1.0 m</td><td class="tnum">494 km</td><td><span class="st"><i style="background:var(--org)"></i>Restricted</span></td><td class="tnum">13:51 PKT</td></tr>
+                <tr><td><div class="sat"><span class="fg">🇦🇷</span><div><b>NuSat-44 Maria Mitchell</b><small>NORAD 59122 · Satellogic</small></div></div></td><td class="mut">Argentina</td><td><span class="chip c-opt"><span class="dotc" style="background:#00D4FF"></span>Optical</span></td><td class="tnum">0.70 m</td><td class="tnum">497 km</td><td><span class="st"><i style="background:var(--grn)"></i>Operational</span></td><td class="tnum">19:33 PKT</td></tr>
+                <tr><td><div class="sat"><span class="fg">🇩🇪</span><div><b>SARah-1</b><small>NORAD 52887 · Bundeswehr</small></div></div></td><td class="mut">Germany</td><td><span class="chip c-mil"><span class="dotc" style="background:#EF4444"></span>Military</span></td><td class="tnum">0.30 m</td><td class="tnum">747 km</td><td><span class="st"><i style="background:var(--tx3)"></i>Classified</span></td><td class="mut">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tfoot"><span>1–7 of 587</span><div class="pgs"><span class="pg">‹</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">…</span><span class="pg">84</span><span class="pg">›</span></div></div>
+        </div>
+
+        <!-- right column -->
+        <div class="rc">
+          <div class="card ch">
+            <div class="ch-h"><h3>Activity · 24h</h3><span class="sub">passes over AOI</span></div>
+            <div class="tl-lanes">
+              <div class="lane">
+                <div class="lh"><span class="l"><span class="dotc" style="background:#00D4FF"></span>Optical</span><b>318</b></div>
+                <div class="track" data-lane="#00D4FF" data-n="26"></div>
+              </div>
+              <div class="lane">
+                <div class="lh"><span class="l"><span class="dotc" style="background:#8B5CF6"></span>SAR</span><b>197</b></div>
+                <div class="track" data-lane="#8B5CF6" data-n="19"></div>
+              </div>
+              <div class="lane">
+                <div class="lh"><span class="l"><span class="dotc" style="background:#EF4444"></span>Military</span><b>65</b></div>
+                <div class="track" data-lane="#EF4444" data-n="9"></div>
+              </div>
+              <div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            </div>
+          </div>
+
+          <div class="card ch">
+            <div class="ch-h"><h3>Coverage by Country</h3><span class="sub">passes / window</span></div>
+            <div class="cty">
+              <div class="r"><span class="fg">🇨🇳</span><span class="nm">China</span><div class="bar"><div class="fill" style="background:#EF4444" data-w="100"></div></div><span class="n">2,140</span></div>
+              <div class="r"><span class="fg">🇺🇸</span><span class="nm">USA</span><div class="bar"><div class="fill" style="background:#3B82F6" data-w="74"></div></div><span class="n">1,586</span></div>
+              <div class="r"><span class="fg">🇮🇳</span><span class="nm">India</span><div class="bar"><div class="fill" style="background:#22C55E" data-w="30"></div></div><span class="n">636</span></div>
+              <div class="r"><span class="fg">🇯🇵</span><span class="nm">Japan</span><div class="bar"><div class="fill" style="background:#8B5CF6" data-w="24"></div></div><span class="n">512</span></div>
+              <div class="r"><span class="fg">🇪🇺</span><span class="nm">Europe</span><div class="bar"><div class="fill" style="background:#00D4FF" data-w="19"></div></div><span class="n">408</span></div>
+            </div>
+          </div>
+
+          <div class="card insight">
+            <div class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6"/></svg></div>
+            <div><h4>Coverage insight</h4><p>Longest blind window today is <b style="color:var(--tx)">27 min</b> at 02:14 PKT over the northern AOI. SAR assets (Umbra-11, QPS-SAR-12) close 92% of night gaps.</p></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="status">
+    <span class="s"><i style="width:7px;height:7px;border-radius:50%;background:var(--grn);display:inline-block"></i>Backend <b>online</b></span>
+    <span class="s">Propagator <b>SGP4</b></span>
+    <span class="s">Fleet <b>587</b> · Live <b>585</b></span>
+    <span class="sp"></span>
+    <span class="s">Source <b>Space-Track + CelesTrak</b></span>
+    <span class="s">Synced <b>2m ago</b></span>
+  </footer>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div class="cmdk" id="cmdk">
+  <div class="cmd">
+    <div class="cmd-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or jump to…</span><span class="kbd">ESC</span></div>
+    <div class="cmd-list">
+      <div class="cmd-g">Satellites</div>
+      <div class="cmd-i on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/></svg>WorldView Legion 3 · NORAD 60452<span class="k">↵</span></div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg>QPS-SAR-12 · NORAD 65116</div>
+      <div class="cmd-g">Navigate</div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12a10 10 0 0 1 20 0"/><circle cx="12" cy="12" r="2"/></svg>Live Tracking</div>
+      <div class="cmd-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Timeline</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  // counters
+  document.querySelectorAll('[data-c]').forEach(function(el){
+    var end=parseFloat(el.dataset.c),suf=el.dataset.suf||'',dec=(end%1!==0)?1:0;
+    function fmt(n){return (dec?n.toFixed(1):Math.round(n).toLocaleString('en-US'))+suf}
+    if(reduce){el.textContent=fmt(end);return;}
+    var t0=null;requestAnimationFrame(function s(ts){t0=t0||ts;var p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);
+      el.textContent=fmt(end*e);if(p<1)requestAnimationFrame(s);});
+  });
+  // sparklines (clean line, no fill — calmer)
+  document.querySelectorAll('.kspark').forEach(function(cv){
+    var pts=cv.dataset.spark.split(',').map(Number),col=cv.dataset.col,dpr=devicePixelRatio||1,
+      w=cv.clientWidth||82,h=cv.clientHeight||30;cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.scale(dpr,dpr);
+    var mn=Math.min.apply(0,pts),mx=Math.max.apply(0,pts),pad=3;
+    function X(i){return i/(pts.length-1)*w}function Y(v){return h-pad-(v-mn)/((mx-mn)||1)*(h-pad*2)}
+    c.beginPath();pts.forEach(function(v,i){i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v))});
+    c.strokeStyle=col;c.lineWidth=1.6;c.lineJoin='round';c.globalAlpha=.9;c.stroke();c.globalAlpha=1;
+    c.beginPath();c.arc(X(pts.length-1),Y(pts[pts.length-1]),2.2,0,7);c.fillStyle=col;c.fill();
+  });
+  // timeline lanes — deterministic tick placement
+  document.querySelectorAll('.track').forEach(function(tr){
+    var col=tr.dataset.lane,n=+tr.dataset.n,seed=n*7.3;
+    for(var i=0;i<n;i++){var x=((Math.sin(seed+i*1.7)*0.5+0.5)*96+1);
+      var d=document.createElement('span');d.className='tick';d.style.left=x+'%';d.style.background=col;
+      d.style.height=(10+((i*13)%9))+'px';tr.appendChild(d);}
+  });
+  // bars
+  setTimeout(function(){document.querySelectorAll('.fill').forEach(function(b){b.style.width=b.dataset.w+'%'});},150);
+  // interactions
+  document.getElementById('sbToggle').onclick=function(){document.getElementById('body').classList.toggle('collapsed');};
+  document.getElementById('theme').onclick=function(){document.body.classList.toggle('light');};
+  var cmdk=document.getElementById('cmdk');
+  window.openK=function(o){cmdk.classList.toggle('open',o);};
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openK(!cmdk.classList.contains('open'));}
+    if(e.key==='Escape')openK(false);});
+  cmdk.addEventListener('click',function(e){if(e.target===cmdk)openK(false);});
+})();
+</script>
+
+<script src="./ui_qa.js"></script>
+</body>
+</html>

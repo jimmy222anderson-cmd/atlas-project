@@ -1,0 +1,18 @@
+---
+name: atlas-refresh-perf
+description: "Refresh Forecast takes ~17min because TLE fetch is 380 serial per-NORAD CelesTrak GETs; the one-request bulk endpoint is only used as a fallback"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 01a678a3-e808-4c05-a425-f1e5aaf6f1b2
+---
+
+**Measured 2026-07-18: Refresh Forecast = ~1001 s (16–17 min), consistently.** It is NOT the math — SGP4 propagation of 369 sats × 15 days is seconds. The entire cost is the TLE fetch.
+
+Root cause in `Satellite_Tracker/celestrak_tle.py` `fetch_hires_eo_tles(force_refresh=True)`: it loops over all ~380 `HIRES_EO_SATELLITES` **serially** and makes **one HTTP GET per satellite** to CelesTrak `gp.php?CATNR=<id>` (line ~231–249), each with `HTTP_TIMEOUT=15`. 380 sequential round-trips ≈ 12–14 min = essentially the whole run. `force_refresh=True` bypasses the per-sat freshness cache so every sat is re-fetched.
+
+CelesTrak already exposes a **bulk** endpoint — `GROUP=active&FORMAT=tle`, ONE request returns everything (`_fetch_active_bulk`, line 157) — but the code only uses it as a *fallback* when ≥30% of the per-NORAD calls fail (line 276).
+
+**FIXED 2026-07-19 (bulk-first).** `celestrak_tle.py`: added `BULK_FIRST_MIN=40`; when ≥40 fleet sats need a refresh (force_refresh, or a big stale batch) it pulls `GROUP=active` ONCE up front (`bulk_index`) and, per sat, uses the name-validated bulk element first, falling back to per-NORAD only for sats NOT in the active group. Same CelesTrak catalog/epochs → identical data + full coverage; request count drops from ~380 serial to ~1 bulk + a handful of fallbacks. The old ≥30%-miss bulk block is now a safety backfill (reuses bulk_index if already pulled). Below the threshold (hourly job, few stale) it stays per-NORAD. Down-path unchanged (probe fails → serve cache). Verified by a mock (380/380 resolved, 374 bulk + 6 fallback, 7 requests total) — couldn't live-test because CelesTrak was unreachable from the sandbox at the time (it's reachable when the real backend runs). Synced to `atlas-cloud/render-backend` so the cloud gets it on Render redeploy; exe gets it on rebuild. Backend-only — APK binary unchanged. See [[atlas-refresh-regenerates-analyses]], [[atlas-cloud-staleness]].
+
+**Space-Track FALLBACK added 2026-07-19** (survives a CelesTrak outage). `spacetrack_tle.py` gained `fetch_norads(norads)` — a fleet-wide GP query by NORAD_CAT_ID (batched 200; the old `fetch()` only covered the withheld/military `SPACETRACK_NORADS` subset). `celestrak_tle.py` now: when CelesTrak is unreachable, routes every not-fresh sat to `failed` (instead of serving stale cache); after CelesTrak attempts, `if failed:` it queries `spacetrack_tle.fetch_norads(failed)` and fills them (source="spacetrack", trusted by NORAD → no name-match). Order: CelesTrak bulk/per-NORAD → Space-Track fallback → McCants supplemental (withheld) → stale cache. Space-Track is CelesTrak's authoritative upstream on a DIFFERENT host, so a CelesTrak-specific outage no longer forces stale data. Mock-verified: CelesTrak down → 376/380 resolved via Space-Track. **Credentials** come from env (`SPACETRACK_IDENTITY`/`SPACETRACK_PASSWORD`) OR `spacetrack_credentials.json` — the file is EXCLUDED from the shipped bundle (security), so the fallback is active on dev+cloud (Render env vars) but no-ops in the plain exe unless the end-user supplies creds (then no regression — serves cache). Note: tonight's outage seemed to hit both hosts at the network layer, so the fallback helps CelesTrak-specific outages (independent hosts), not a broad network loss. Also synced to cloud mirror. Both `celestrak_tle.py` + `spacetrack_tle.py` changed.

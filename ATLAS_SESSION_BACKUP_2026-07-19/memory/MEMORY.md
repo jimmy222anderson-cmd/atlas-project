@@ -1,0 +1,14 @@
+- [ATLAS/skyclone project](atlas-skyclone-project.md) — satellite imagery marketplace at D:\Business\skyclone-suite-main; reviewed 2026-07-03, phone-field test failures + exposed .env secrets
+- [No image generation](atlas-no-image-generation.md) — ATLAS: never write PNG/image files to disk; they bloat backups
+- [ATLAS mobile cloud arch](atlas-mobile-cloud-arch.md) — Android app: gate + Render backend + tracker; free-tier cold-start is the recurring gotcha (keep-warm cron + pre-warm)
+- [ATLAS lean-summary Query bug](atlas-lean-summary-query-bug.md) — calling a FastAPI endpoint fn internally makes its Query() default truthy; coerce lean to int
+- [ATLAS exe build & UI](atlas-exe-build-ui.md) — desktop UI is intel_analyst.html baked into the PyInstaller bundle; editing source needs full rebuild+repackage; build venv is Python 3.14; dist folder D:\Sat\SpaceTrack Installer
+- [ATLAS refresh regenerates analyses](atlas-refresh-regenerates-analyses.md) — Refresh Forecast now also rebuilds accuracy/schedule-change/maneuver JSONs; backend frozen so needs full rebuild
+- [ATLAS surface data parity](atlas-surface-data-parity.md) — Upcoming/Blind/Threats/Tracker share one fleet (380 cat → 369 tracked); fleet-catalog drift + phantom-pass bugs and their silent-fallback guard
+- [ATLAS country filter data](atlas-country-filter-data.md) — joint-attribution sats split on , and /; book-import truncated fields; stale pythonw.exe on :8001 fakes a broken rebuild
+- [ATLAS resolution corrections](atlas-resolution-corrections.md) — SAR = finest/spotlight mode (ICEYE 3.0→0.25); ≤1m tier now 330; the GIC Cross-Check Report's matching is broken — don't trust it
+- [ATLAS tracker UI fixes](atlas-tracker-ui-fixes.md) — hover names, operator from feed not SatNOGS, north=globe compass, reload button, Earth-Obs toggle removed
+- [ATLAS cloud staleness](atlas-cloud-staleness.md) — exe uses local backend, APK uses stale cloud; cloud source now synced but Render redeploy is the user's step (I can't deploy)
+- [ATLAS refresh frontend gate-abort](atlas-refresh-frontend-gate-abort.md) — desktop Refresh recomputed everything but UI never updated (benign gate error tripped fatal branch before pull()); + refreshAllSurfaces repaints all surfaces
+- [ATLAS accuracy honesty fix](atlas-accuracy-honesty-fix.md) — 'Fair — drift' was a fleet-growth + corrupt-archive (Jul 7/9) artifact; quarantine >450 NORADs + fleet-mismatch >1.15x exclusion → same-fleet scores 96.7-100%
+- [ATLAS refresh perf](atlas-refresh-perf.md) — Refresh Forecast ~17min → ~1min: FIXED with bulk-first GROUP=active fetch (celestrak_tle.py, BULK_FIRST_MIN=40) + per-NORAD fallback; same data, full coverage

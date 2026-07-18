@@ -1,0 +1,506 @@
+[
+  {
+    "name": "CSO-2",
+    "country": "France",
+    "resolution_m": 0.2,
+    "res_string": "0.20 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "PLEIADES-NEO 3",
+    "country": "France",
+    "resolution_m": 0.3,
+    "res_string": "Panchromatic (0.3m), Multispectral (1.2m)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "CSO",
+    "country": "France",
+    "resolution_m": 0.35,
+    "res_string": "0.35 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "Pleiades-1A",
+    "country": "France",
+    "resolution_m": 0.5,
+    "res_string": "PAN (0.5 m), Color (0.5 m),  MS (2 m)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "PLEIADES-HR 1B",
+    "country": "France",
+    "resolution_m": 0.5,
+    "res_string": "Panchromatic (0.5m), Color (0.5m)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "CARTOSAT-3",
+    "country": "India",
+    "resolution_m": 0.25,
+    "res_string": "PAN: 0.25 m, MS: 1.13m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "High-resolution land observation and"
+  },
+  {
+    "name": "CARTOSAT – 2C",
+    "country": "India",
+    "resolution_m": 0.65,
+    "res_string": "PAN 0.65m ; MS: 2m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Very high resolution land observation"
+  },
+  {
+    "name": "CARTOSAT – 2D",
+    "country": "India",
+    "resolution_m": 0.65,
+    "res_string": "PAN 0.65m ; MS: 2m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Very high resolution land observation"
+  },
+  {
+    "name": "CARTOSAT – 2E",
+    "country": "India",
+    "resolution_m": 0.65,
+    "res_string": "PAN: 0.65 m, MS: 2m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "High-resolution land observation and"
+  },
+  {
+    "name": "CARTOSAT – 2F",
+    "country": "India",
+    "resolution_m": 0.65,
+    "res_string": "PAN: 0.65 m, MS: 2m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "High-resolution land observation and"
+  },
+  {
+    "name": "Cartosat-2A",
+    "country": "India",
+    "resolution_m": 0.8,
+    "res_string": "0.8 meter",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "CARTOSAT – 2B",
+    "country": "India",
+    "resolution_m": 0.8,
+    "res_string": "PAN (0.8m)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Very high resolution land observation"
+  },
+  {
+    "name": "RISAT-2B (Radar Imaging Satellite)",
+    "country": "India",
+    "resolution_m": 1.0,
+    "res_string": "SAR (≤1 m), 1-8 m depending on operation",
+    "sensor": "SAR",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "RISAT-2BR1 (Radar Imaging Satellite)",
+    "country": "India",
+    "resolution_m": 1.0,
+    "res_string": "SAR (≤1 m), 1-8 m depending on operation",
+    "sensor": "SAR",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "RISAT-2BR2 (Radar Imaging Satellite)",
+    "country": "India",
+    "resolution_m": 1.0,
+    "res_string": "SAR (≤1 m), 1-8 m depending on operation",
+    "sensor": "SAR",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "RISAT-1A (Radar Imaging Satellite)",
+    "country": "India",
+    "resolution_m": 1.0,
+    "res_string": "SAR (≤1 m), depending on operation mode",
+    "sensor": "SAR",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "TES",
+    "country": "India",
+    "resolution_m": 1.0,
+    "res_string": "≤1 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "TecSAR (Ofeq-8/ Polaris)",
+    "country": "Israel",
+    "resolution_m": 0.1,
+    "res_string": "Spotlight: 0.1 m, strimap mode: 3 m, Wide",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Israel Military surveillance"
+  },
+  {
+    "name": "TechSAR-2 (Ofeq-10)",
+    "country": "Israel",
+    "resolution_m": 0.1,
+    "res_string": "0.1 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Israel Military surveillance"
+  },
+  {
+    "name": "OFEQ-11",
+    "country": "Israel",
+    "resolution_m": 0.25,
+    "res_string": "Pan ≤0.25m, MS≤0.5 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Israel Military surveillance"
+  },
+  {
+    "name": "EROS-C3",
+    "country": "Israel",
+    "resolution_m": 0.3,
+    "res_string": "Pan 0.3m, MS 0.6 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Israel Military surveillance"
+  },
+  {
+    "name": "Ofeq-07",
+    "country": "Israel",
+    "resolution_m": 0.5,
+    "res_string": "Pan ≤0.5m, MS≤0.5 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Israel Military surveillance"
+  },
+  {
+    "name": "OFEQ-09",
+    "country": "Israel",
+    "resolution_m": 0.5,
+    "res_string": "Pan ≤0.5m, MS≤0.5 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "Ofeq 16",
+    "country": "Israel",
+    "resolution_m": 0.5,
+    "res_string": "0.5m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Israel Military surveillance"
+  },
+  {
+    "name": "OPTSAT - 3000",
+    "country": "Israel",
+    "resolution_m": 0.5,
+    "res_string": "0.5 m",
+    "sensor": "OPT",
+    "military": "",
+    "purpose": "Earth Observation and Reconnaissance"
+  },
+  {
+    "name": "OFEQ-19",
+    "country": "Israel",
+    "resolution_m": 0.5,
+    "res_string": "0.5m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "Runner-1",
+    "country": "Israel",
+    "resolution_m": 0.71,
+    "res_string": "0.71m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "High resolution land observation, Urban"
+  },
+  {
+    "name": "CLARITY-1",
+    "country": "USA",
+    "resolution_m": 0.1,
+    "res_string": "PAN 0.1m ; MS: 0.4m, Thermal: 2m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Very high resolution land observation"
+  },
+  {
+    "name": "Umbra 7 - 12",
+    "country": "USA",
+    "resolution_m": 0.25,
+    "res_string": "0.25 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Land observation."
+  },
+  {
+    "name": "Pelican- 1,2",
+    "country": "USA",
+    "resolution_m": 0.3,
+    "res_string": "PAN 0.3m ; MS: ~0.4m",
+    "sensor": "OPT",
+    "military": "YesMay 7, 2026 353",
+    "purpose": "Very high resolution land observation"
+  },
+  {
+    "name": "WorldView-3",
+    "country": "USA",
+    "resolution_m": 0.31,
+    "res_string": "Panchromatic (0.31m), MS (1.24m) , SWIR",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "GeoEYE-01 (OrbView-5)",
+    "country": "USA",
+    "resolution_m": 0.41,
+    "res_string": "MS(1.65m) , PAN(0.41m)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Natural Resource Monitoring"
+  },
+  {
+    "name": "World View-02",
+    "country": "USA",
+    "resolution_m": 0.46,
+    "res_string": "Pan (0.46m), MS (1.84m)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "World View-01",
+    "country": "USA",
+    "resolution_m": 0.5,
+    "res_string": "Pan: 0.5m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Natural Resource Monitoring"
+  },
+  {
+    "name": "Capella - 11, 13 - 16",
+    "country": "USA",
+    "resolution_m": 0.5,
+    "res_string": "0.5 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Land observation."
+  },
+  {
+    "name": "SKYSAT-1",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 587 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes SKYSAT-1 Satellite Imagery",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-2",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 600 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-C1",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-4",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 600 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-5",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 600 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-6",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 600 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-7",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 600 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-8",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-9",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-10",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-11",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-12",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-13",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-14",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-15",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-19",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "SKYSAT-21",
+    "country": "USA",
+    "resolution_m": 0.9,
+    "res_string": "PAN : 0.9 m @altitude 500 km(nadir)",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "PathFinder-1",
+    "country": "USA",
+    "resolution_m": 1.0,
+    "res_string": "1 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "1HOPSAT-TD",
+    "country": "USA",
+    "resolution_m": 1.0,
+    "res_string": "1 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": ""
+  },
+  {
+    "name": "Legion",
+    "country": "USA",
+    "resolution_m": 0.3,
+    "res_string": "0.3 m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "High resolution land observation for defence and intelligence"
+  },
+  {
+    "name": "GeoEye-1",
+    "country": "USA",
+    "resolution_m": 0.41,
+    "res_string": "PAN 0.41m",
+    "sensor": "OPT",
+    "military": "Yes",
+    "purpose": "Natural Resource Monitoring Defence Mapping"
+  }
+]

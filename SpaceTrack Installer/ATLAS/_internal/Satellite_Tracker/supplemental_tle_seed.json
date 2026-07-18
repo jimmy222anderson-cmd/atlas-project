@@ -1,0 +1,25 @@
+{
+  "_source": "Mike McCants classified TLEs (mmccants.org/tles/classfd.zip)",
+  "_note": "analyst-derived elements for satellites withheld from the public CelesTrak/Space-Track catalog (Israeli Ofeq + TecSAR). Lower confidence than official TLEs.",
+  "_snapshot": "2026-06-11",
+  "tles": {
+    "32476": {
+      "name": "TECSAR",
+      "src_name": "TecSar",
+      "line1": "1 32476U 08002A   25290.40158491 0.00001300  00000-0  37535-3 0    05",
+      "line2": "2 32476  40.0396   3.5722 0012000 106.5973 253.9794 14.43910288    08"
+    },
+    "45860": {
+      "name": "OFEQ 16",
+      "src_name": "Ofeq 16",
+      "line1": "1 45860U 20044A   26115.04928298 0.00000000  00000-0  00000-0 0    03",
+      "line2": "2 45860 141.0665 259.1535 0016934 136.2528 224.4907 14.97431343    05"
+    },
+    "65432": {
+      "name": "OFEQ 19",
+      "src_name": "Ofeq 19",
+      "line1": "1 65432U 25193A   26113.04990462 0.00000000  00000-0  00000-0 0    00",
+      "line2": "2 65432 139.1454 248.1956 0067143 275.3630  83.9536 15.10508836    02"
+    }
+  }
+}

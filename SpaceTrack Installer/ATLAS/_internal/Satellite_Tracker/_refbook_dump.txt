@@ -1,0 +1,160 @@
+﻿Total pages: 375
+=== PAGE 8 ===
+Alsat-2A Satellite Imagery
+Alsat-2Aû Specifications and Capabilities
+Satellite Name Alsat-2A
+Satellite Operator Algerian Space Agency (ASAL)
+OperatorÆs Country Name Algeria
+Launching Date 12 July 2010
+Life Cycle 5 Years
+Spatial Resolution Pan: 1.5 m meter, MS: 6 m
+Revisit Time 3 days
+Spectral Resolution Pan: 1, MS: 4
+Band Wavelength
+Pan: 0.45-0.9 ╡m
+B1: 0.45-0.52 ╡m 
+B2: 0.53-060 ╡m 
+B3: 0.62-0.69 ╡m 
+B4: 0.76-0.89 ╡m
+Swath 17.5 Km
+Maximum Tilt Capability ~▒30░ across nadir
+Along the Track Stereo Capability Yes
+Off-the-Track Stereo Capability Yes
+Main Purpose of Satellite Launch Land observation for disaster monitoring
+Major Application Areas
+Cartography, management of agriculture, 
+forestry, water, mineral and oil resources, 
+crop protection, management of natural 
+disasters and land planning.
+Military Applications (if any) Yes
+May 7, 2026 8
+Alsat-2A
+
+
+=== PAGE 9 ===
+Alsat-2B Satellite Imagery
+Alsat-2Bû Specifications and Capabilities
+Satellite Name Alsat-2B
+Satellite Operator Algerial Space Agency (ASAL)
+OperatorÆs Country Name Algeria
+Launching Date September 26, 2016
+Life Cycle 5 Years
+Spatial Resolution Pan: 1.5 m meter, MS: 6 m
+Revisit Time 3 days
+Spectral Resolution Pan: 1, MS: 4
+Band Wavelength
+Pan: 0.45-0.9 ╡m
+B1: 0.45-0.52 ╡m 
+B2: 0.53-060 ╡m 
+B3: 0.62-0.69 ╡m 
+B4: 0.76-0.89 ╡m
+Swath 20 km
+Maximum Tilt Capability ▒35░ across nadir
+Along the Track Stereo Capability Yes
+Off-the-Track Stereo Capability Yes
+Main Purpose of Satellite Launch Land observation for disaster monitoring
+Major Application Areas
+Cartography, management of agriculture, 
+forestry, water, mineral and oil resources, 
+crop protection, management of natural 
+disasters and land planning.
+Military Applications (if any) Yes
+May 7, 2026 9
+Alsat-2B Satellite
+Alsat-2B
+
+
+=== PAGE 10 ===
+Alsat-2Bû Specifications and Capabilities
+Satellite Name Alsat-3A
+Satellite Operator Algerial Space Agency (ASAL)
+OperatorÆs Country Name Algeria
+Launching Date January 15, 2026
+Life Cycle 5 Years
+Spatial Resolution >1m
+Revisit Time 3 days
+Spectral Resolution -
+Band Wavelength -
+Swath 17.5 km
+Maximum Tilt Capability ▒35░ across nadir
+Along the Track Stereo Capability Yes
+Off-the-Track Stereo Capability Yes
+Main Purpose of Satellite Launch Land observation for disaster monitoring
+Major Application Areas
+Cartography, management of agriculture, 
+forestry, water, mineral and oil resources, 
+crop protection, management of natural 
+disasters and land planning.
+Military Applications (if any) Yes
+May 7, 2026 10
+Alsat-3A
+
+
+=== PAGE 12 ===
+NuSat Satellites
+Nusat Specifications and Capabilities
+Satellite Name NuSat 25 û27, 29, 31-35, 37-45, 48-50
+Satellite Operator Satellogic S.A.
+OperatorÆs Country Name Argentina
+Launching Date
+Apr 01, 2022: NuSat 25, 26, 27 
+May 25, 2022: NuSat 28, 29, 31
+Jan 03, 2023: NuSat 32, 33, 34, 35
+Apr 15, 2023: NuSat 37, 38, 39
+Jun 12, 2023: NuSat 40, 41, 42, 43
+Mar 04, 2024: NuSat 44, Jan 14, 2025: NuSat 45 
+Aug 16, 2024: NuSat 48-50
+Life Cycle ~ 3 Years
+Spatial Resolution 0.5 (NuSAT-45 / UzmaSAT-45)  
+0.7 m ~ 1 m
+Revisit Time <1 day
+Spectral Resolution
+Band Wavelength
+Swath 8 km (NuSAT-45 / UzmaSAT-45) 
+136 km
+Maximum Tilt Capability
+Along the Track Stereo Capability Yes
+Off-the-Track Stereo Capability Yes
+Main Purpose of Satellite Launch High-resolution land observation, disaster monitoring.
+Major Application Areas Land resource surveys and disaster monitoring 
+Military Applications (if any) Yes
+May 7, 2026
+12
+╤uSat 
+
+
+=== PAGE 14 ===
+Balkan-1 û Specifications and Capabilities
+Satellite Name Balkan-1
+Satellite Operator EnduroSat
+OperatorÆs Country Name Bulgaria
+Launching Date 14 Jan 2025
+Life Cycle 5 Years
+Spatial Resolution PAN 1.5m ; MS: ~
+Revisit Time 15 min when full constellation is 
+operational
+Spectral Resolution 1 Pan, 7 MS
+Band Wavelength
+Swath 14 Km
+Maximum Tilt Capability ~▒30░ across nadir
+Along the Track Stereo Capability Yes
+Off-the-Track Stereo Capability Yes
+Main Purpose of Satellite Launch Very high resolution land observation
+Major Application Areas
+Land use and land cover mapping,
+Emergency management, Coastal 
+area monitoring, Security applications
+Military Applications (if any) Yes
+May 7, 2026 14
+CARTOSAT-2D Satellite Imagery
+Balkan-1
+Balkan-1 Satellite
+
+=== PAGE 16 ===
+Traceback (most recent call last):
+  File "D:\Sat\project-main\project-main\Satellite_Tracker\_dump_all_specs.py", line 10, in <module>
+    print(text[:2500])
+  File "C:\Users\TEMP.AI-4\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2265' in position 220: character maps to <undefined>

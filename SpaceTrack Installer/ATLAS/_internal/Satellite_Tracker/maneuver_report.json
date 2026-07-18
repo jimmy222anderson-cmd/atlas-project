@@ -1,0 +1,5327 @@
+{
+  "generated_at": "2026-07-18T19:43:48Z",
+  "scanned_note": "Diffed 15 TLE snapshot(s): 2026-06-23 -> current  -  372 fleet satellites",
+  "empty_note": "All tracked satellites held stable orbits across the available TLE history - no altitude or inclination change above the detection threshold (0.8 km / 0.03 deg).",
+  "maneuvers": [
+    {
+      "norad": "44233",
+      "name": "RISAT-2B",
+      "country": "India",
+      "operator": "ISRO",
+      "sensor": "SAR X-band",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 2.1 km",
+      "alt_before": 568.6,
+      "alt_after": 570.7,
+      "d_alt_km": 2.1,
+      "d_incl_deg": -0.0005,
+      "d_ecc": 0.000373,
+      "line1": "1 44233U 19028A   26199.27317127  .00001084  00000+0  89333-4 0  9995",
+      "line2": "2 44233  36.9958 169.7531 0008862 284.5801  75.3959 15.01090798392509",
+      "targets": {
+        "reach_km": 638.5,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 5.0,
+            "closest_t_utc": "2026-07-22T13:02:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 8.3,
+            "closest_t_utc": "2026-07-21T18:06:58Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 9.8,
+            "closest_t_utc": "2026-07-23T18:03:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 15.3,
+            "closest_t_utc": "2026-07-22T13:01:46Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 15.6,
+            "closest_t_utc": "2026-07-23T16:23:25Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 16.9,
+            "closest_t_utc": "2026-07-22T13:01:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 17.1,
+            "closest_t_utc": "2026-07-23T18:03:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 17.3,
+            "closest_t_utc": "2026-07-23T18:03:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 18.4,
+            "closest_t_utc": "2026-07-20T16:28:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 19.2,
+            "closest_t_utc": "2026-07-21T13:03:28Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 20.3,
+            "closest_t_utc": "2026-07-22T13:01:40Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 32.3,
+            "closest_t_utc": "2026-07-22T13:01:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 35.2,
+            "closest_t_utc": "2026-07-20T13:04:58Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 35.9,
+            "closest_t_utc": "2026-07-22T16:24:52Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "44857",
+      "name": "RISAT-2BR1",
+      "country": "India",
+      "operator": "ISRO",
+      "sensor": "SAR X-band",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.9 km",
+      "alt_before": 568.6,
+      "alt_after": 570.4,
+      "d_alt_km": 1.87,
+      "d_incl_deg": -0.0008,
+      "d_ecc": -0.000365,
+      "line1": "1 44857U 19089F   26199.34162520  .00001496  00000+0  12058-3 0  9993",
+      "line2": "2 44857  36.9609 286.7840 0009279  73.8243 286.3520 15.01169964361886",
+      "targets": {
+        "reach_km": 638.5,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 2.7,
+            "closest_t_utc": "2026-07-22T00:29:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 6.9,
+            "closest_t_utc": "2026-07-19T02:16:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 9.1,
+            "closest_t_utc": "2026-07-20T21:08:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 10.6,
+            "closest_t_utc": "2026-07-21T21:06:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 11.6,
+            "closest_t_utc": "2026-07-21T21:06:23Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 14.7,
+            "closest_t_utc": "2026-07-20T21:06:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 16.6,
+            "closest_t_utc": "2026-07-20T21:07:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 17.8,
+            "closest_t_utc": "2026-07-23T19:20:35Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 18.9,
+            "closest_t_utc": "2026-07-18T21:09:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 20.0,
+            "closest_t_utc": "2026-07-23T19:17:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 20.7,
+            "closest_t_utc": "2026-07-18T21:09:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 23.6,
+            "closest_t_utc": "2026-07-21T21:06:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 26.7,
+            "closest_t_utc": "2026-07-20T00:33:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 29.3,
+            "closest_t_utc": "2026-07-19T03:57:08Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "40536",
+      "name": "KOMPSAT-3A",
+      "country": "South Korea",
+      "operator": "KARI",
+      "sensor": "Panchromatic",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.5 km",
+      "alt_before": 409.2,
+      "alt_after": 407.7,
+      "d_alt_km": -1.52,
+      "d_incl_deg": 0.0005,
+      "d_ecc": -0.000109,
+      "line1": "1 40536U 15014A   26199.26329729  .00020129  00000+0  27556-3 0  9997",
+      "line2": "2 40536  97.6899 192.9359 0055891  64.8355 295.8680 15.55551551626645",
+      "targets": {
+        "reach_km": 304.8,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 7.0,
+            "closest_t_utc": "2026-07-22T00:28:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 8.1,
+            "closest_t_utc": "2026-07-19T11:48:22Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 8.5,
+            "closest_t_utc": "2026-07-20T00:38:28Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 14.8,
+            "closest_t_utc": "2026-07-20T00:37:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 20.5,
+            "closest_t_utc": "2026-07-20T00:37:22Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 21.6,
+            "closest_t_utc": "2026-07-20T00:37:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 22.9,
+            "closest_t_utc": "2026-07-20T00:37:46Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 24.4,
+            "closest_t_utc": "2026-07-22T00:29:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 24.4,
+            "closest_t_utc": "2026-07-22T00:29:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 24.4,
+            "closest_t_utc": "2026-07-20T00:37:13Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 25.3,
+            "closest_t_utc": "2026-07-20T00:37:22Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 36.5,
+            "closest_t_utc": "2026-07-20T12:27:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 37.1,
+            "closest_t_utc": "2026-07-23T01:12:58Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 44.4,
+            "closest_t_utc": "2026-07-20T00:37:19Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "44703",
+      "name": "GAOFEN-7",
+      "country": "China",
+      "operator": "CNSA",
+      "sensor": "Panchromatic",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.4 km; inclination changed +0.329 deg",
+      "alt_before": 508.7,
+      "alt_after": 510.2,
+      "d_alt_km": 1.44,
+      "d_incl_deg": 0.3288,
+      "d_ecc": 3e-05,
+      "line1": "1 44703U 19072A   26199.30962602  .00001843  00000+0  86289-4 0  9994",
+      "line2": "2 44703  97.5702 260.0606 0017075 300.7869  59.1684 15.20932300372373",
+      "targets": {
+        "reach_km": 236.0,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 11.3,
+            "closest_t_utc": "2026-07-20T16:25:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 19.2,
+            "closest_t_utc": "2026-07-20T16:25:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 25.3,
+            "closest_t_utc": "2026-07-23T04:54:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 27.3,
+            "closest_t_utc": "2026-07-20T16:24:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 38.8,
+            "closest_t_utc": "2026-07-21T05:35:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 43.3,
+            "closest_t_utc": "2026-07-20T16:25:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 43.7,
+            "closest_t_utc": "2026-07-23T04:55:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 44.0,
+            "closest_t_utc": "2026-07-23T04:55:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 44.3,
+            "closest_t_utc": "2026-07-20T16:25:20Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 49.2,
+            "closest_t_utc": "2026-07-20T16:25:20Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 50.5,
+            "closest_t_utc": "2026-07-20T16:25:23Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 57.9,
+            "closest_t_utc": "2026-07-23T17:01:08Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 73.1,
+            "closest_t_utc": "2026-07-22T05:13:44Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 73.7,
+            "closest_t_utc": "2026-07-23T04:55:23Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "40362",
+      "name": "YAOGAN-26",
+      "country": "China",
+      "operator": "PLA / CNSA",
+      "sensor": "Optical Military",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.0 km",
+      "alt_before": 429.2,
+      "alt_after": 428.2,
+      "d_alt_km": -1.02,
+      "d_incl_deg": 0.0003,
+      "d_ecc": -0.000182,
+      "line1": "1 40362U 14088A   26199.29162716  .00013756  00000+0  26002-3 0  9991",
+      "line2": "2 40362  97.0651 198.7997 0001399 320.9987  39.1164 15.48525816642512",
+      "targets": {
+        "reach_km": 343.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 5.5,
+            "closest_t_utc": "2026-07-23T00:50:48Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 7.9,
+            "closest_t_utc": "2026-07-23T00:50:48Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 26.8,
+            "closest_t_utc": "2026-07-23T00:49:48Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 28.4,
+            "closest_t_utc": "2026-07-23T00:50:36Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 36.0,
+            "closest_t_utc": "2026-07-23T12:44:48Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 46.0,
+            "closest_t_utc": "2026-07-20T01:32:12Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 51.6,
+            "closest_t_utc": "2026-07-22T01:36:45Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 94.8,
+            "closest_t_utc": "2026-07-23T00:49:42Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 96.2,
+            "closest_t_utc": "2026-07-23T00:50:24Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 141.0,
+            "closest_t_utc": "2026-07-23T12:43:27Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 141.3,
+            "closest_t_utc": "2026-07-23T12:43:27Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 155.6,
+            "closest_t_utc": "2026-07-23T12:43:27Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 155.7,
+            "closest_t_utc": "2026-07-23T00:50:09Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 157.1,
+            "closest_t_utc": "2026-07-23T00:50:18Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "45860",
+      "name": "OFEQ 16",
+      "country": "Israel",
+      "operator": "IAI/Israeli MoD",
+      "sensor": "Optical Military",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.0 km; eccentricity changed -0.00065",
+      "alt_before": 582.0,
+      "alt_after": 580.9,
+      "d_alt_km": -1.05,
+      "d_incl_deg": 0.018,
+      "d_ecc": -0.000649,
+      "line1": "1 45860U 20044A   26192.06578033 0.00002200  00000-0  18339-3 0    09",
+      "line2": "2 45860 141.0845 341.1901 0010440 109.2332 250.7661 14.97770392    02",
+      "targets": {
+        "reach_km": 503.5,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 2.3,
+            "closest_t_utc": "2026-07-22T18:07:16Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 5.1,
+            "closest_t_utc": "2026-07-20T16:36:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 5.6,
+            "closest_t_utc": "2026-07-22T18:07:28Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 8.0,
+            "closest_t_utc": "2026-07-19T16:32:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 8.6,
+            "closest_t_utc": "2026-07-22T22:40:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 9.5,
+            "closest_t_utc": "2026-07-22T22:40:40Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 10.2,
+            "closest_t_utc": "2026-07-22T22:40:46Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 10.4,
+            "closest_t_utc": "2026-07-19T16:32:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 11.2,
+            "closest_t_utc": "2026-07-22T22:41:01Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 14.9,
+            "closest_t_utc": "2026-07-22T22:40:58Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 15.1,
+            "closest_t_utc": "2026-07-22T22:40:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 16.6,
+            "closest_t_utc": "2026-07-19T16:33:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 16.9,
+            "closest_t_utc": "2026-07-19T21:05:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 18.9,
+            "closest_t_utc": "2026-07-19T21:06:13Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "67474",
+      "name": "ALSAT-3A",
+      "country": "Algeria",
+      "operator": "Algerial Space Agency (ASAL)",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.8 km",
+      "alt_before": 501.7,
+      "alt_after": 503.5,
+      "d_alt_km": 1.85,
+      "d_incl_deg": -0.0002,
+      "d_ecc": -0.000414,
+      "line1": "1 67474U 26009A   26199.12916695  .00002731  00000+0  11859-3 0  9990",
+      "line2": "2 67474  97.4531 272.7977 0010142  11.0244 349.1213 15.23135997 27984",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 7.5,
+            "closest_t_utc": "2026-07-20T06:13:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 13.3,
+            "closest_t_utc": "2026-07-23T17:15:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 13.9,
+            "closest_t_utc": "2026-07-23T17:16:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 18.2,
+            "closest_t_utc": "2026-07-21T17:55:44Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 18.3,
+            "closest_t_utc": "2026-07-23T17:15:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 21.7,
+            "closest_t_utc": "2026-07-20T06:13:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 21.8,
+            "closest_t_utc": "2026-07-23T17:16:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 22.3,
+            "closest_t_utc": "2026-07-20T06:13:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 31.3,
+            "closest_t_utc": "2026-07-21T05:50:56Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 38.8,
+            "closest_t_utc": "2026-07-23T17:16:05Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 39.7,
+            "closest_t_utc": "2026-07-21T05:50:44Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 40.1,
+            "closest_t_utc": "2026-07-19T17:05:47Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 43.0,
+            "closest_t_utc": "2026-07-21T05:49:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 44.3,
+            "closest_t_utc": "2026-07-23T17:16:08Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "40701",
+      "name": "GAOFEN-8",
+      "country": "China",
+      "operator": "EOSDC-CNSA CHINA",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.0 km",
+      "alt_before": 433.6,
+      "alt_after": 432.6,
+      "d_alt_km": -0.96,
+      "d_incl_deg": -0.001,
+      "d_ecc": 1e-05,
+      "line1": "1 40701U 15030A   26199.27491743  .00009467  00000+0  18906-3 0  9997",
+      "line2": "2 40701  97.6894  34.5346 0009886  86.1927 274.0453 15.47012771616256",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 3.8,
+            "closest_t_utc": "2026-07-19T01:22:24Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 4.4,
+            "closest_t_utc": "2026-07-20T02:10:24Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 7.7,
+            "closest_t_utc": "2026-07-21T01:29:24Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 13.8,
+            "closest_t_utc": "2026-07-21T14:24:39Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 25.9,
+            "closest_t_utc": "2026-07-19T01:22:21Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 26.5,
+            "closest_t_utc": "2026-07-19T01:22:27Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 30.8,
+            "closest_t_utc": "2026-07-19T01:22:21Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 34.6,
+            "closest_t_utc": "2026-07-19T01:22:21Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 36.9,
+            "closest_t_utc": "2026-07-19T14:18:42Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 38.0,
+            "closest_t_utc": "2026-07-19T14:18:42Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 39.2,
+            "closest_t_utc": "2026-07-23T14:33:12Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 43.1,
+            "closest_t_utc": "2026-07-21T01:29:18Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 43.3,
+            "closest_t_utc": "2026-07-21T01:28:39Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 46.4,
+            "closest_t_utc": "2026-07-19T01:21:57Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "41194",
+      "name": "GAOFEN-4",
+      "country": "China",
+      "operator": "EOSDC-CNSA CHINA",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "inclination changed +0.032 deg",
+      "alt_before": 35793.5,
+      "alt_after": 35793.9,
+      "d_alt_km": 0.32,
+      "d_incl_deg": 0.0321,
+      "d_ecc": 1.1e-05,
+      "line1": "1 41194U 15083A   26199.00167800 -.00000343  00000+0  00000+0 0  9994",
+      "line2": "2 41194   0.4353  83.7758 0004245 125.5447 192.7916  1.00271294 38830",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "46610",
+      "name": "GAOFEN-13 01",
+      "country": "China",
+      "operator": "EOSDC-CNSA CHINA",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.7 km; inclination changed +0.031 deg",
+      "alt_before": 35794.0,
+      "alt_after": 35792.3,
+      "d_alt_km": -1.7,
+      "d_incl_deg": 0.031,
+      "d_ecc": -5.2e-05,
+      "line1": "1 46610U 20071A   26198.73239252 -.00000372  00000+0  00000+0 0  9997",
+      "line2": "2 46610   0.4752  86.0992 0044455 119.9495 111.3333  1.00277046 21220",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "55912",
+      "name": "GAOFEN-13 02",
+      "country": "China",
+      "operator": "EOSDC-CNSA CHINA",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.1 km",
+      "alt_before": 35795.2,
+      "alt_after": 35793.1,
+      "d_alt_km": -2.08,
+      "d_incl_deg": 0.0046,
+      "d_ecc": 1.5e-05,
+      "line1": "1 55912U 23036A   26199.15269822 -.00000226  00000+0  00000+0 0  9997",
+      "line2": "2 55912   1.0288   4.9726 0003646 337.7577 156.4589  1.00273927 12405",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "66175",
+      "name": "GAOFEN-14 02",
+      "country": "China",
+      "operator": "EOSDC-CNSA CHINA",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.5 km",
+      "alt_before": 496.6,
+      "alt_after": 495.1,
+      "d_alt_km": -1.49,
+      "d_incl_deg": -0.0011,
+      "d_ecc": -8.1e-05,
+      "line1": "1 66175U 25242A   26199.14007955  .00003060  00000+0  12204-3 0  9998",
+      "line2": "2 66175  97.4114 274.4319 0001040 106.1449 253.9904 15.25947204 40413",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 10.7,
+            "closest_t_utc": "2026-07-21T18:01:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 15.7,
+            "closest_t_utc": "2026-07-21T05:58:13Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 19.3,
+            "closest_t_utc": "2026-07-21T05:57:28Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 26.3,
+            "closest_t_utc": "2026-07-20T06:22:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 42.8,
+            "closest_t_utc": "2026-07-19T17:16:31Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 43.9,
+            "closest_t_utc": "2026-07-19T17:16:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 44.5,
+            "closest_t_utc": "2026-07-19T17:16:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 76.6,
+            "closest_t_utc": "2026-07-21T05:57:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 77.0,
+            "closest_t_utc": "2026-07-21T05:58:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 79.4,
+            "closest_t_utc": "2026-07-21T05:58:04Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 80.9,
+            "closest_t_utc": "2026-07-21T05:58:31Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 81.3,
+            "closest_t_utc": "2026-07-21T05:58:07Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 96.9,
+            "closest_t_utc": "2026-07-20T06:23:55Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 102.2,
+            "closest_t_utc": "2026-07-21T18:01:58Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "43099",
+      "name": "SUPERVIEW-1 03",
+      "country": "China",
+      "operator": "CAST (Chinese Academy of Spa",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 0.9 km",
+      "alt_before": 453.3,
+      "alt_after": 452.4,
+      "d_alt_km": -0.88,
+      "d_incl_deg": -0.0002,
+      "d_ecc": -6.1e-05,
+      "line1": "1 43099U 18002A   26199.29400528  .00010094  00000+0  24325-3 0  9995",
+      "line2": "2 43099  97.3124 284.1049 0046707  70.2661 290.3615 15.40282297473153",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 4.0,
+            "closest_t_utc": "2026-07-23T18:08:56Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 8.1,
+            "closest_t_utc": "2026-07-23T18:09:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 8.5,
+            "closest_t_utc": "2026-07-22T18:44:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 26.3,
+            "closest_t_utc": "2026-07-20T18:26:05Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 28.8,
+            "closest_t_utc": "2026-07-19T07:06:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 29.7,
+            "closest_t_utc": "2026-07-22T06:47:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 32.5,
+            "closest_t_utc": "2026-07-21T17:50:35Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 44.6,
+            "closest_t_utc": "2026-07-23T18:09:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 60.3,
+            "closest_t_utc": "2026-07-21T17:50:47Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 69.9,
+            "closest_t_utc": "2026-07-22T06:47:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 81.7,
+            "closest_t_utc": "2026-07-23T18:09:35Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 109.3,
+            "closest_t_utc": "2026-07-20T06:28:05Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 109.6,
+            "closest_t_utc": "2026-07-20T06:28:05Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 110.0,
+            "closest_t_utc": "2026-07-22T18:44:44Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "46457",
+      "name": "JILIN-1 GAOFEN 3E",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 3.7 km",
+      "alt_before": 376.8,
+      "alt_after": 373.1,
+      "d_alt_km": -3.68,
+      "d_incl_deg": -0.0016,
+      "d_ecc": -0.000184,
+      "line1": "1 46457U 20065D   26199.28453733  .00045357  00000+0  41669-3 0  9993",
+      "line2": "2 46457  97.2201 252.6964 0009680  62.0705 298.1535 15.67528440324628",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 16.2,
+            "closest_t_utc": "2026-07-19T16:38:30Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 26.5,
+            "closest_t_utc": "2026-07-19T04:54:42Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 57.5,
+            "closest_t_utc": "2026-07-21T04:22:48Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 78.4,
+            "closest_t_utc": "2026-07-22T16:38:15Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 79.6,
+            "closest_t_utc": "2026-07-22T04:55:57Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 81.7,
+            "closest_t_utc": "2026-07-21T04:23:48Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 81.7,
+            "closest_t_utc": "2026-07-21T04:23:48Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 94.0,
+            "closest_t_utc": "2026-07-22T04:55:57Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 95.2,
+            "closest_t_utc": "2026-07-22T04:55:57Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 111.0,
+            "closest_t_utc": "2026-07-21T04:23:39Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 111.6,
+            "closest_t_utc": "2026-07-21T16:09:03Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 118.8,
+            "closest_t_utc": "2026-07-21T16:08:48Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 128.6,
+            "closest_t_utc": "2026-07-19T16:38:33Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 160.5,
+            "closest_t_utc": "2026-07-21T16:09:33Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "46458",
+      "name": "JILIN-1 GAOFEN 3F",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 3.1 km",
+      "alt_before": 385.8,
+      "alt_after": 382.7,
+      "d_alt_km": -3.06,
+      "d_incl_deg": -0.0015,
+      "d_ecc": -0.000193,
+      "line1": "1 46458U 20065E   26199.30566341  .00039964  00000+0  41947-3 0  9993",
+      "line2": "2 46458  97.2159 249.8915 0011005  47.4186 312.8000 15.64190486324565",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 6.0,
+            "closest_t_utc": "2026-07-20T04:28:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 6.1,
+            "closest_t_utc": "2026-07-19T15:43:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 9.4,
+            "closest_t_utc": "2026-07-23T16:23:49Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 9.8,
+            "closest_t_utc": "2026-07-19T15:43:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 13.5,
+            "closest_t_utc": "2026-07-19T15:43:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 14.2,
+            "closest_t_utc": "2026-07-22T15:52:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 18.3,
+            "closest_t_utc": "2026-07-20T16:14:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 20.8,
+            "closest_t_utc": "2026-07-19T15:43:25Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 21.1,
+            "closest_t_utc": "2026-07-23T04:40:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 22.1,
+            "closest_t_utc": "2026-07-23T04:40:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 32.4,
+            "closest_t_utc": "2026-07-22T15:51:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 33.9,
+            "closest_t_utc": "2026-07-19T15:43:10Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 36.6,
+            "closest_t_utc": "2026-07-19T15:43:22Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 37.5,
+            "closest_t_utc": "2026-07-20T04:28:40Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "46459",
+      "name": "JILIN-1 GAOFEN 3G",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 6.2 km",
+      "alt_before": 351.0,
+      "alt_after": 344.8,
+      "d_alt_km": -6.21,
+      "d_incl_deg": -0.0018,
+      "d_ecc": 0.000111,
+      "line1": "1 46459U 20065F   26199.29293002  .00081957  00000+0  49315-3 0  9999",
+      "line2": "2 46459  97.2213 257.2661 0005853 258.5130 101.5480 15.77460477324835",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 6.4,
+            "closest_t_utc": "2026-07-22T16:11:50Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 12.9,
+            "closest_t_utc": "2026-07-19T04:57:59Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 17.7,
+            "closest_t_utc": "2026-07-23T04:50:14Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 19.4,
+            "closest_t_utc": "2026-07-19T04:57:35Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 19.7,
+            "closest_t_utc": "2026-07-22T16:12:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 20.3,
+            "closest_t_utc": "2026-07-20T05:21:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 21.2,
+            "closest_t_utc": "2026-07-19T04:57:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 23.8,
+            "closest_t_utc": "2026-07-22T16:11:35Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 25.3,
+            "closest_t_utc": "2026-07-22T16:11:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 25.4,
+            "closest_t_utc": "2026-07-22T16:11:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 28.2,
+            "closest_t_utc": "2026-07-19T16:39:05Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 35.2,
+            "closest_t_utc": "2026-07-20T16:59:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 43.1,
+            "closest_t_utc": "2026-07-22T16:12:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 43.5,
+            "closest_t_utc": "2026-07-23T04:50:50Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "46460",
+      "name": "JILIN-1 GAOFEN 3H",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 4.8 km",
+      "alt_before": 363.2,
+      "alt_after": 358.4,
+      "d_alt_km": -4.8,
+      "d_incl_deg": -0.0019,
+      "d_ecc": 0.00019,
+      "line1": "1 46460U 20065G   26199.28207987  .00060927  00000+0  45203-3 0  9993",
+      "line2": "2 46460  97.2163 253.3649 0006898 192.5522 167.5572 15.72672143324762",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 6.1,
+            "closest_t_utc": "2026-07-19T16:28:15Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 9.2,
+            "closest_t_utc": "2026-07-20T05:14:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 9.5,
+            "closest_t_utc": "2026-07-21T15:50:57Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 15.0,
+            "closest_t_utc": "2026-07-22T04:32:00Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 19.5,
+            "closest_t_utc": "2026-07-19T16:28:15Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 20.7,
+            "closest_t_utc": "2026-07-19T16:28:15Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 27.0,
+            "closest_t_utc": "2026-07-23T16:39:12Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 30.1,
+            "closest_t_utc": "2026-07-23T04:58:00Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 44.5,
+            "closest_t_utc": "2026-07-22T04:32:09Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 44.7,
+            "closest_t_utc": "2026-07-22T04:32:09Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 55.6,
+            "closest_t_utc": "2026-07-22T04:31:48Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 63.5,
+            "closest_t_utc": "2026-07-22T04:31:09Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 71.1,
+            "closest_t_utc": "2026-07-19T04:45:54Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 84.1,
+            "closest_t_utc": "2026-07-23T16:39:15Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "52444",
+      "name": "JILIN-1 GAOFEN 3D27",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 9.1 km",
+      "alt_before": 335.7,
+      "alt_after": 326.6,
+      "d_alt_km": -9.07,
+      "d_incl_deg": 0.0012,
+      "d_ecc": 0.000158,
+      "line1": "1 52444U 22048B   26199.26224306  .00132938  00000+0  59295-3 0  9995",
+      "line2": "2 52444  97.5738 316.2229 0005730 237.5678 122.5037 15.83885329234380",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 0.9,
+            "closest_t_utc": "2026-07-20T08:56:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 3.8,
+            "closest_t_utc": "2026-07-21T09:12:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 7.9,
+            "closest_t_utc": "2026-07-18T20:04:25Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 7.9,
+            "closest_t_utc": "2026-07-19T08:40:31Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 8.5,
+            "closest_t_utc": "2026-07-18T20:04:25Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 9.6,
+            "closest_t_utc": "2026-07-18T20:04:37Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 16.8,
+            "closest_t_utc": "2026-07-22T09:28:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 32.1,
+            "closest_t_utc": "2026-07-20T08:56:31Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 36.2,
+            "closest_t_utc": "2026-07-21T20:48:10Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 36.5,
+            "closest_t_utc": "2026-07-18T20:04:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 38.2,
+            "closest_t_utc": "2026-07-19T20:19:25Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 40.0,
+            "closest_t_utc": "2026-07-20T08:56:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 43.5,
+            "closest_t_utc": "2026-07-19T20:19:13Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 46.3,
+            "closest_t_utc": "2026-07-18T20:05:07Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "52445",
+      "name": "JILIN-1 GAOFEN 3D28",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 12.2 km",
+      "alt_before": 323.7,
+      "alt_after": 311.5,
+      "d_alt_km": -12.18,
+      "d_incl_deg": 0.001,
+      "d_ecc": 0.000153,
+      "line1": "1 52445U 22048C   26199.30884145  .00184559  14429-4  64637-3 0  9991",
+      "line2": "2 52445  97.5671 316.5989 0005348 238.7128 121.3620 15.89241636234457",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 7.9,
+            "closest_t_utc": "2026-07-22T20:17:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 10.0,
+            "closest_t_utc": "2026-07-20T19:59:25Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 11.9,
+            "closest_t_utc": "2026-07-22T20:18:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 13.8,
+            "closest_t_utc": "2026-07-21T20:08:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 14.7,
+            "closest_t_utc": "2026-07-21T20:08:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 15.9,
+            "closest_t_utc": "2026-07-21T20:08:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 17.9,
+            "closest_t_utc": "2026-07-21T20:08:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 18.3,
+            "closest_t_utc": "2026-07-23T08:50:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 27.5,
+            "closest_t_utc": "2026-07-21T20:08:49Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 32.7,
+            "closest_t_utc": "2026-07-22T20:17:40Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 39.5,
+            "closest_t_utc": "2026-07-23T08:50:40Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 41.9,
+            "closest_t_utc": "2026-07-23T08:50:40Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 43.0,
+            "closest_t_utc": "2026-07-23T08:51:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 44.3,
+            "closest_t_utc": "2026-07-23T08:50:40Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 21
+      }
+    },
+    {
+      "norad": "52446",
+      "name": "JILIN-1 GAOFEN 3D29",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 9.2 km",
+      "alt_before": 335.2,
+      "alt_after": 326.0,
+      "d_alt_km": -9.2,
+      "d_incl_deg": 0.0017,
+      "d_ecc": 0.000108,
+      "line1": "1 52446U 22048D   26199.30993639  .00129475  00000+0  57185-3 0  9992",
+      "line2": "2 52446  97.5734 316.6419 0004640 222.5255 137.5656 15.84110909234410",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 10.7,
+            "closest_t_utc": "2026-07-21T08:48:29Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 11.1,
+            "closest_t_utc": "2026-07-20T20:12:44Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 13.7,
+            "closest_t_utc": "2026-07-21T08:47:44Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 18.0,
+            "closest_t_utc": "2026-07-19T19:58:11Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 19.0,
+            "closest_t_utc": "2026-07-20T20:12:44Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 27.6,
+            "closest_t_utc": "2026-07-20T20:12:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 29.5,
+            "closest_t_utc": "2026-07-23T09:19:23Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 43.5,
+            "closest_t_utc": "2026-07-20T20:12:38Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 44.9,
+            "closest_t_utc": "2026-07-20T20:12:50Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 48.4,
+            "closest_t_utc": "2026-07-20T20:12:38Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 49.6,
+            "closest_t_utc": "2026-07-20T20:12:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 53.3,
+            "closest_t_utc": "2026-07-22T20:40:56Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 53.6,
+            "closest_t_utc": "2026-07-22T20:39:38Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 53.8,
+            "closest_t_utc": "2026-07-22T20:39:38Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "52448",
+      "name": "JILIN-1 GAOFEN 3D31",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 17.2 km",
+      "alt_before": 310.7,
+      "alt_after": 293.5,
+      "d_alt_km": -17.17,
+      "d_incl_deg": 0.0018,
+      "d_ecc": 0.000188,
+      "line1": "1 52448U 22048F   26199.31664365  .00275290  31936-4  68939-3 0  9999",
+      "line2": "2 52448  97.5726 318.0542 0006268 241.5659 118.4985 15.95688554234526",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 109.1,
+            "closest_t_utc": "2026-07-22T20:01:33Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 200.1,
+            "closest_t_utc": "2026-07-22T20:01:45Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 262.1,
+            "closest_t_utc": "2026-07-18T21:14:51Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 310.3,
+            "closest_t_utc": "2026-07-22T20:00:51Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 312.9,
+            "closest_t_utc": "2026-07-22T20:00:42Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 314.0,
+            "closest_t_utc": "2026-07-22T20:00:42Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 336.0,
+            "closest_t_utc": "2026-07-22T20:01:06Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 343.1,
+            "closest_t_utc": "2026-07-22T20:01:24Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 368.7,
+            "closest_t_utc": "2026-07-22T20:01:18Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 371.1,
+            "closest_t_utc": "2026-07-22T20:01:15Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 376.1,
+            "closest_t_utc": "2026-07-22T20:01:15Z",
+            "risk": "LOW"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 376.4,
+            "closest_t_utc": "2026-07-18T21:14:51Z",
+            "risk": "LOW"
+          }
+        ],
+        "total_sites": 12
+      }
+    },
+    {
+      "norad": "53445",
+      "name": "JILIN-1 GAOFEN 03D09",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 4.1 km",
+      "alt_before": 368.4,
+      "alt_after": 364.3,
+      "d_alt_km": -4.09,
+      "d_incl_deg": 0.0015,
+      "d_ecc": 8.7e-05,
+      "line1": "1 53445U 22098B   26199.34249897  .00054328  00000+0  44044-3 0  9995",
+      "line2": "2 53445  97.5635 331.4532 0003681 221.5876 138.5107 15.70601641219512",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 25.2,
+            "closest_t_utc": "2026-07-20T09:46:11Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 29.1,
+            "closest_t_utc": "2026-07-20T09:45:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 46.5,
+            "closest_t_utc": "2026-07-20T09:46:23Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 50.7,
+            "closest_t_utc": "2026-07-21T10:14:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 54.4,
+            "closest_t_utc": "2026-07-21T21:56:47Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 60.0,
+            "closest_t_utc": "2026-07-19T21:03:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 60.8,
+            "closest_t_utc": "2026-07-21T21:56:47Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 61.2,
+            "closest_t_utc": "2026-07-19T21:03:05Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 62.1,
+            "closest_t_utc": "2026-07-21T10:15:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 86.7,
+            "closest_t_utc": "2026-07-20T09:45:56Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 87.2,
+            "closest_t_utc": "2026-07-20T09:46:05Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 88.0,
+            "closest_t_utc": "2026-07-22T20:55:14Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 89.9,
+            "closest_t_utc": "2026-07-20T09:46:02Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 91.4,
+            "closest_t_utc": "2026-07-20T09:46:29Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "53448",
+      "name": "JILIN-1 GAOFEN 03D43",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 5.0 km",
+      "alt_before": 358.3,
+      "alt_after": 353.4,
+      "d_alt_km": -4.97,
+      "d_incl_deg": 0.0016,
+      "d_ecc": 8.3e-05,
+      "line1": "1 53448U 22098E   26199.31092094  .00061887  00000+0  42624-3 0  9990",
+      "line2": "2 53448  97.5623 332.5981 0003924 219.8068 140.2908 15.74437207219580",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 7.2,
+            "closest_t_utc": "2026-07-22T21:23:42Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 10.9,
+            "closest_t_utc": "2026-07-22T21:23:54Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 11.1,
+            "closest_t_utc": "2026-07-19T10:00:33Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 11.6,
+            "closest_t_utc": "2026-07-20T10:26:57Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 13.2,
+            "closest_t_utc": "2026-07-18T21:19:39Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 26.9,
+            "closest_t_utc": "2026-07-19T10:00:57Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 32.9,
+            "closest_t_utc": "2026-07-19T10:00:30Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 50.0,
+            "closest_t_utc": "2026-07-19T21:42:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 50.1,
+            "closest_t_utc": "2026-07-21T21:01:21Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 50.3,
+            "closest_t_utc": "2026-07-19T21:42:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 57.1,
+            "closest_t_utc": "2026-07-19T21:43:24Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 64.8,
+            "closest_t_utc": "2026-07-19T21:42:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 70.8,
+            "closest_t_utc": "2026-07-20T22:06:09Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 75.7,
+            "closest_t_utc": "2026-07-18T21:19:36Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "54251",
+      "name": "JILIN-1 GAOFEN 03D08",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 3.2 km",
+      "alt_before": 375.5,
+      "alt_after": 372.3,
+      "d_alt_km": -3.2,
+      "d_incl_deg": 0.0015,
+      "d_ecc": 6.5e-05,
+      "line1": "1 54251U 22155A   26199.34282674  .00042911  00000+0  39052-3 0  9993",
+      "line2": "2 54251  97.6246 347.3203 0004451 217.2616 142.8336 15.67823569204694",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 3.7,
+            "closest_t_utc": "2026-07-19T10:53:42Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 3.8,
+            "closest_t_utc": "2026-07-19T10:53:15Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 3.8,
+            "closest_t_utc": "2026-07-19T10:53:18Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 5.1,
+            "closest_t_utc": "2026-07-19T10:53:09Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 7.0,
+            "closest_t_utc": "2026-07-19T10:53:18Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 9.3,
+            "closest_t_utc": "2026-07-18T22:09:06Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 10.1,
+            "closest_t_utc": "2026-07-18T22:08:57Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 11.2,
+            "closest_t_utc": "2026-07-18T22:08:57Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 11.3,
+            "closest_t_utc": "2026-07-20T11:25:51Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 12.0,
+            "closest_t_utc": "2026-07-22T10:51:45Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 13.6,
+            "closest_t_utc": "2026-07-19T22:39:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 19.4,
+            "closest_t_utc": "2026-07-22T10:52:27Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 31.5,
+            "closest_t_utc": "2026-07-19T10:54:24Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 35.4,
+            "closest_t_utc": "2026-07-19T10:53:15Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "54252",
+      "name": "JILIN-1 GAOFEN 03D51",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.8 km",
+      "alt_before": 382.9,
+      "alt_after": 380.1,
+      "d_alt_km": -2.8,
+      "d_incl_deg": 0.0019,
+      "d_ecc": 7e-05,
+      "line1": "1 54252U 22155B   26199.32685958  .00038122  00000+0  38723-3 0  9997",
+      "line2": "2 54252  97.6267 346.6047 0004564 220.1508 139.9414 15.65099066204615",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 5.7,
+            "closest_t_utc": "2026-07-20T11:08:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 7.0,
+            "closest_t_utc": "2026-07-20T11:08:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 18.1,
+            "closest_t_utc": "2026-07-23T11:13:22Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 21.3,
+            "closest_t_utc": "2026-07-20T11:08:19Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 28.0,
+            "closest_t_utc": "2026-07-19T22:20:04Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 34.9,
+            "closest_t_utc": "2026-07-19T22:19:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 42.4,
+            "closest_t_utc": "2026-07-20T22:51:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 68.8,
+            "closest_t_utc": "2026-07-20T22:51:46Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 81.1,
+            "closest_t_utc": "2026-07-19T22:20:37Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 84.7,
+            "closest_t_utc": "2026-07-22T10:39:19Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 106.4,
+            "closest_t_utc": "2026-07-22T10:40:19Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 106.6,
+            "closest_t_utc": "2026-07-22T10:40:19Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 118.1,
+            "closest_t_utc": "2026-07-19T22:20:28Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 122.0,
+            "closest_t_utc": "2026-07-19T22:21:01Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "54253",
+      "name": "JILIN-1 GAOFEN 03D53",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.6 km",
+      "alt_before": 412.2,
+      "alt_after": 410.6,
+      "d_alt_km": -1.65,
+      "d_incl_deg": 0.0016,
+      "d_ecc": 4.8e-05,
+      "line1": "1 54253U 22155C   26199.32641523  .00020962  00000+0  31886-3 0  9994",
+      "line2": "2 54253  97.6257 341.7533 0005018 237.6069 122.4699 15.54554790204329",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 2.7,
+            "closest_t_utc": "2026-07-18T21:52:35Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 2.8,
+            "closest_t_utc": "2026-07-23T10:29:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 3.4,
+            "closest_t_utc": "2026-07-22T21:39:56Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 4.1,
+            "closest_t_utc": "2026-07-21T10:36:56Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 6.8,
+            "closest_t_utc": "2026-07-21T10:36:29Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 10.6,
+            "closest_t_utc": "2026-07-23T10:29:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 16.5,
+            "closest_t_utc": "2026-07-18T21:53:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 21.3,
+            "closest_t_utc": "2026-07-19T22:33:50Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 28.0,
+            "closest_t_utc": "2026-07-20T21:45:47Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 28.6,
+            "closest_t_utc": "2026-07-20T21:45:56Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 29.3,
+            "closest_t_utc": "2026-07-20T21:45:47Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 35.9,
+            "closest_t_utc": "2026-07-21T10:36:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 42.6,
+            "closest_t_utc": "2026-07-18T21:53:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 43.5,
+            "closest_t_utc": "2026-07-21T10:37:29Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "54255",
+      "name": "JILIN-1 GAOFEN 03D52",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.4 km",
+      "alt_before": 390.7,
+      "alt_after": 388.3,
+      "d_alt_km": -2.4,
+      "d_incl_deg": 0.0017,
+      "d_ecc": 5.9e-05,
+      "line1": "1 54255U 22155E   26199.32085329  .00032056  00000+0  36468-3 0  9990",
+      "line2": "2 54255  97.6242 344.7940 0003924 234.6517 125.4374 15.62235898204562",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 10.3,
+            "closest_t_utc": "2026-07-22T22:30:15Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 11.5,
+            "closest_t_utc": "2026-07-21T21:56:12Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Mangla Cantonment (1 Armoured Division)",
+            "city": "Mangla",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 14.0,
+            "closest_t_utc": "2026-07-22T10:42:09Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 46.6,
+            "closest_t_utc": "2026-07-23T11:19:45Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 48.7,
+            "closest_t_utc": "2026-07-22T10:42:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 48.7,
+            "closest_t_utc": "2026-07-22T10:41:54Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 52.2,
+            "closest_t_utc": "2026-07-22T10:42:27Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 52.7,
+            "closest_t_utc": "2026-07-22T10:42:00Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 53.2,
+            "closest_t_utc": "2026-07-22T10:42:03Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 60.4,
+            "closest_t_utc": "2026-07-23T11:19:39Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 84.5,
+            "closest_t_utc": "2026-07-20T11:05:18Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 84.8,
+            "closest_t_utc": "2026-07-22T10:42:21Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 86.2,
+            "closest_t_utc": "2026-07-22T10:43:09Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 88.0,
+            "closest_t_utc": "2026-07-22T10:42:00Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "53587",
+      "name": "BEIJING-3B",
+      "country": "China",
+      "operator": "21AT (Twenty First Century A",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 0.9 km",
+      "alt_before": 613.7,
+      "alt_after": 614.6,
+      "d_alt_km": 0.93,
+      "d_incl_deg": -0.0006,
+      "d_ecc": -5.9e-05,
+      "line1": "1 53587U 22103A   26199.30024804  .00000341  00000+0  44075-4 0  9995",
+      "line2": "2 53587  97.8002 276.1733 0023924 310.7501  49.1638 14.86938534211716",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 10.5,
+            "closest_t_utc": "2026-07-20T17:29:34Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 14.4,
+            "closest_t_utc": "2026-07-20T17:30:01Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 22.0,
+            "closest_t_utc": "2026-07-20T17:30:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 26.4,
+            "closest_t_utc": "2026-07-19T17:16:52Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 32.7,
+            "closest_t_utc": "2026-07-23T18:08:16Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gwadar Port",
+            "city": "Gwadar",
+            "tier": 2,
+            "category": "Port",
+            "min_dist_km": 36.0,
+            "closest_t_utc": "2026-07-20T06:44:13Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 36.9,
+            "closest_t_utc": "2026-07-19T06:29:16Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 40.2,
+            "closest_t_utc": "2026-07-20T17:30:01Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 63.1,
+            "closest_t_utc": "2026-07-22T17:54:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 63.3,
+            "closest_t_utc": "2026-07-22T17:54:43Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 64.0,
+            "closest_t_utc": "2026-07-20T17:30:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 65.2,
+            "closest_t_utc": "2026-07-20T17:29:55Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gilgit (Air Base / Cantonment)",
+            "city": "Gilgit",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 67.0,
+            "closest_t_utc": "2026-07-19T17:17:07Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 70.2,
+            "closest_t_utc": "2026-07-20T17:29:55Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "67300",
+      "name": "TIANHUI 7",
+      "country": "China",
+      "operator": "People\u2019s Liberation Army (PL",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 3.5 km",
+      "alt_before": 494.6,
+      "alt_after": 498.1,
+      "d_alt_km": 3.52,
+      "d_incl_deg": -0.0007,
+      "d_ecc": 0.00011,
+      "line1": "1 67300U 25314A   26191.18634870  .00004086  00000+0  16699-3 0  9998",
+      "line2": "2 67300  97.4017 266.6140 0003081 329.6322  30.4737 15.24925280 29294",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "POF Wah (Pakistan Ordnance Factories)",
+            "city": "Wah",
+            "tier": 2,
+            "category": "Defence Industry",
+            "min_dist_km": 4.2,
+            "closest_t_utc": "2026-07-20T06:03:23Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAC Kamra / PAF Base Minhas",
+            "city": "Kamra (Attock)",
+            "tier": 1,
+            "category": "Defence Industry",
+            "min_dist_km": 9.9,
+            "closest_t_utc": "2026-07-22T17:24:35Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 9.9,
+            "closest_t_utc": "2026-07-20T06:04:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Mushaf (Sargodha)",
+            "city": "Sargodha",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 16.0,
+            "closest_t_utc": "2026-07-22T17:24:05Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 27.9,
+            "closest_t_utc": "2026-07-20T06:03:53Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Academy Risalpur",
+            "city": "Risalpur",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 32.9,
+            "closest_t_utc": "2026-07-22T17:24:38Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 34.9,
+            "closest_t_utc": "2026-07-19T06:28:23Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 35.1,
+            "closest_t_utc": "2026-07-20T06:04:20Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Siddiq (Turbat) \u2014 Pasni Air/Naval area",
+            "city": "Pasni",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 38.0,
+            "closest_t_utc": "2026-07-20T18:07:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "GHQ \u2014 Pakistan Army HQ (Rawalpindi)",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 39.4,
+            "closest_t_utc": "2026-07-20T06:03:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Islamabad \u2014 Red Zone (parliament / govt complex)",
+            "city": "Islamabad",
+            "tier": 1,
+            "category": "Capital / Govt",
+            "min_dist_km": 39.7,
+            "closest_t_utc": "2026-07-20T06:03:23Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PMA Kakul (Pakistan Military Academy)",
+            "city": "Abbottabad",
+            "tier": 2,
+            "category": "Military Academy",
+            "min_dist_km": 43.7,
+            "closest_t_utc": "2026-07-20T06:03:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Nur Khan (Chaklala) \u2014 Rawalpindi",
+            "city": "Rawalpindi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 44.2,
+            "closest_t_utc": "2026-07-20T06:03:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 62.8,
+            "closest_t_utc": "2026-07-21T17:46:20Z",
+            "risk": "HIGH"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "56963",
+      "name": "ICEYE-X25",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.2 km",
+      "alt_before": 388.5,
+      "alt_after": 386.3,
+      "d_alt_km": -2.23,
+      "d_incl_deg": 0.0013,
+      "d_ecc": 6.6e-05,
+      "line1": "1 56963U 23084AH  26199.26175418  .00018746  00000+0  20823-3 0  9990",
+      "line2": "2 56963  97.5921 347.7231 0004466 175.8359 184.2937 15.62958135172828",
+      "targets": {
+        "reach_km": 385.1,
+        "reach_note": "max off-nadir tilt reach (alt x tan tilt)",
+        "sites": [
+          {
+            "name": "Chashma Nuclear Power Complex",
+            "city": "Chashma",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 8.9,
+            "closest_t_utc": "2026-07-19T22:22:17Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Jinnah Naval Base (Ormara)",
+            "city": "Ormara",
+            "tier": 2,
+            "category": "Naval",
+            "min_dist_km": 16.8,
+            "closest_t_utc": "2026-07-20T22:55:26Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Skardu (high-altitude airbase)",
+            "city": "Skardu",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 33.6,
+            "closest_t_utc": "2026-07-22T10:46:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Bahawalpur (31 Corps HQ)",
+            "city": "Bahawalpur",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 40.8,
+            "closest_t_utc": "2026-07-19T22:21:32Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Khushab Nuclear Complex",
+            "city": "Khushab",
+            "tier": 2,
+            "category": "Nuclear",
+            "min_dist_km": 45.7,
+            "closest_t_utc": "2026-07-19T22:22:11Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Multan Cantonment (2 Corps HQ)",
+            "city": "Multan",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 46.0,
+            "closest_t_utc": "2026-07-19T22:21:44Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Peshawar \u2014 PAF Base + 11 Corps HQ",
+            "city": "Peshawar",
+            "tier": 2,
+            "category": "Air Base",
+            "min_dist_km": 50.8,
+            "closest_t_utc": "2026-07-19T22:22:41Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Lahore (Walton)",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 53.0,
+            "closest_t_utc": "2026-07-22T10:47:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PNS Karsaz (Karachi Naval Engineering)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 53.1,
+            "closest_t_utc": "2026-07-20T11:11:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Lahore Cantonment",
+            "city": "Lahore",
+            "tier": 1,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 53.4,
+            "closest_t_utc": "2026-07-22T10:47:08Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Karachi \u2014 PN Naval HQ (Karsaz area)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Naval",
+            "min_dist_km": 54.0,
+            "closest_t_utc": "2026-07-20T11:11:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "PAF Base Masroor (Karachi)",
+            "city": "Karachi",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 68.8,
+            "closest_t_utc": "2026-07-20T11:11:02Z",
+            "risk": "HIGH"
+          },
+          {
+            "name": "Gujranwala Cantonment (30 Corps HQ)",
+            "city": "Gujranwala",
+            "tier": 2,
+            "category": "Army HQ / Cantonment",
+            "min_dist_km": 83.7,
+            "closest_t_utc": "2026-07-22T10:46:59Z",
+            "risk": "MEDIUM"
+          },
+          {
+            "name": "Quetta \u2014 Samungli Air Base + Cantonment",
+            "city": "Quetta",
+            "tier": 1,
+            "category": "Air Base",
+            "min_dist_km": 91.0,
+            "closest_t_utc": "2026-07-23T11:22:20Z",
+            "risk": "MEDIUM"
+          }
+        ],
+        "total_sites": 26
+      }
+    },
+    {
+      "norad": "58294",
+      "name": "ICEYE-X34",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 8.4 km",
+      "alt_before": 368.8,
+      "alt_after": 360.4,
+      "d_alt_km": -8.44,
+      "d_incl_deg": -0.0006,
+      "d_ecc": 2.5e-05,
+      "line1": "1 58294U 23174AQ  26199.18626901  .00110602  00000+0  84049-3 0  9992",
+      "line2": "2 58294  97.3859 292.0251 0002080 218.0301 142.0815 15.71969336150600",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "58302",
+      "name": "ICEYE-X35",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.7 km",
+      "alt_before": 410.9,
+      "alt_after": 408.2,
+      "d_alt_km": -2.69,
+      "d_incl_deg": -0.0002,
+      "d_ecc": -0.000101,
+      "line1": "1 58302U 23174AY  26199.27894910  .00033792  00000+0  49674-3 0  9998",
+      "line2": "2 58302  97.3780 284.7754 0007473  97.7533 262.4570 15.55376721150178",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "66753",
+      "name": "ICEYE-X60",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.1 km",
+      "alt_before": 540.1,
+      "alt_after": 541.2,
+      "d_alt_km": 1.11,
+      "d_incl_deg": 0.0061,
+      "d_ecc": 8.2e-05,
+      "line1": "1 66753U 25276CR  26198.18658909  .00001984  00000+0  12355-3 0  9991",
+      "line2": "2 66753  97.4241 269.9598 0002281 357.9600   2.1620 15.10704246 34892",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68494",
+      "name": "ICEYE-X71",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.6 km",
+      "alt_before": 599.6,
+      "alt_after": 601.2,
+      "d_alt_km": 1.6,
+      "d_incl_deg": -0.0012,
+      "d_ecc": 0.000177,
+      "line1": "1 68494U 26067CG  26199.11979865  .00120139  00000+0  11879-1 0  9997",
+      "line2": "2 68494  97.7607 156.8772 0003680 304.0498  56.0370 14.91251509 16331",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68504",
+      "name": "ICEYE-X72",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 6.5 km",
+      "alt_before": 590.9,
+      "alt_after": 584.4,
+      "d_alt_km": -6.54,
+      "d_incl_deg": 0.0025,
+      "d_ecc": 1.2e-05,
+      "line1": "1 68504U 26067CS  26199.00002315 -.00024528  00000+0 -21541-2 0  9999",
+      "line2": "2 68504  97.7651 156.9505 0000606 157.6049 319.3971 14.96655709  5768",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "31797",
+      "name": "SAR-LUPE 2",
+      "country": "Germany",
+      "operator": "Bundeswehr",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 3.5 km",
+      "alt_before": 415.4,
+      "alt_after": 411.9,
+      "d_alt_km": -3.51,
+      "d_incl_deg": 0.0005,
+      "d_ecc": 0.00015,
+      "line1": "1 31797U 07030A   26199.28892166  .00005449  00000+0  85787-4 0  9996",
+      "line2": "2 31797  98.1061 307.6906 0005087 209.6813 150.4150 15.54105794 61761",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "59442",
+      "name": "TSAT-1A",
+      "country": "India",
+      "operator": "Tata Advanced Systems Limite",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 2.2 km",
+      "alt_before": 466.7,
+      "alt_after": 468.9,
+      "d_alt_km": 2.24,
+      "d_incl_deg": -0.0008,
+      "d_ecc": 4.5e-05,
+      "line1": "1 59442U 24066A   26199.34147113  .00005631  00000+0  17333-3 0  9997",
+      "line2": "2 59442  45.6165 310.3799 0012843 287.9276  72.0219 15.34718601126561",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "53815",
+      "name": "STRIX-1",
+      "country": "Japan",
+      "operator": "Synspective",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.1 km",
+      "alt_before": 451.1,
+      "alt_after": 450.0,
+      "d_alt_km": -1.12,
+      "d_incl_deg": -0.0008,
+      "d_ecc": 5.3e-05,
+      "line1": "1 53815U 22113A   26199.29873685  .00013017  00000+0  31653-3 0  9998",
+      "line2": "2 53815  97.4470 261.9041 0005592 124.3677 235.8099 15.41089521212231",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "41771",
+      "name": "SKYSAT-C4",
+      "country": "USA",
+      "operator": "Skybox Imaging Inc. (Terra B",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 0.8 km",
+      "alt_before": 426.1,
+      "alt_after": 425.3,
+      "d_alt_km": -0.81,
+      "d_incl_deg": -0.0001,
+      "d_ecc": 5e-05,
+      "line1": "1 41771U 16058B   26199.01607434  .00010029  00000+0  18369-3 0  9993",
+      "line2": "2 41771  96.9165 219.5148 0003507 113.6433 246.5188 15.49495091550241",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "41772",
+      "name": "SKYSAT-C5",
+      "country": "USA",
+      "operator": "Skybox Imaging Inc. (Terra B",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 3.0 km",
+      "alt_before": 468.8,
+      "alt_after": 471.8,
+      "d_alt_km": 3.02,
+      "d_incl_deg": -0.0005,
+      "d_ecc": 5.2e-05,
+      "line1": "1 41772U 16058C   26199.08197859  .00004006  00000+0  12503-3 0  9998",
+      "line2": "2 41772  97.0451 238.3337 0002869 153.1495 206.9897 15.33742466548482",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "41774",
+      "name": "SKYSAT-C3",
+      "country": "USA",
+      "operator": "Skybox Imaging Inc. (Terra B",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.1 km",
+      "alt_before": 413.9,
+      "alt_after": 412.8,
+      "d_alt_km": -1.13,
+      "d_incl_deg": -0.0005,
+      "d_ecc": 8e-05,
+      "line1": "1 41774U 16058E   26199.06798079  .00014713  00000+0  23063-3 0  9998",
+      "line2": "2 41774  96.8992 228.7506 0002615 130.2906 229.8578 15.53790670550906",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "42987",
+      "name": "SKYSAT-C11",
+      "country": "USA",
+      "operator": "Skybox Imaging Inc. (Terra B",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.4 km",
+      "alt_before": 397.9,
+      "alt_after": 396.5,
+      "d_alt_km": -1.41,
+      "d_incl_deg": 0.0017,
+      "d_ecc": 7.7e-05,
+      "line1": "1 42987U 17068A   26198.93692861  .00017166  00000+0  21849-3 0  9999",
+      "line2": "2 42987  97.4388 349.1483 0001289 155.4215 204.7103 15.59422768488035",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "43797",
+      "name": "SKYSAT-C12",
+      "country": "USA",
+      "operator": "Skybox Imaging Inc. (Terra B",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 0.9 km",
+      "alt_before": 425.2,
+      "alt_after": 424.3,
+      "d_alt_km": -0.85,
+      "d_incl_deg": 0.0002,
+      "d_ecc": -7.9e-05,
+      "line1": "1 43797U 18099AR  26199.03029964  .00010534  00000+0  19045-3 0  9991",
+      "line2": "2 43797  96.9254 221.0451 0005139  63.8595 296.3186 15.49847254426631",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "57693",
+      "name": "CAPELLA-11 (ACADIA-1)",
+      "country": "USA",
+      "operator": "Capella Space",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.7 km",
+      "alt_before": 622.2,
+      "alt_after": 620.5,
+      "d_alt_km": -1.73,
+      "d_incl_deg": 0.002,
+      "d_ecc": -1e-05,
+      "line1": "1 57693U 23126A   26198.00479735  .00001969  00000+0  25504-3 0  9998",
+      "line2": "2 57693  53.0067  55.4245 0002338 134.2199 225.8973 14.85083670156553",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "59444",
+      "name": "CAPELLA-14 (ACADIA-4)",
+      "country": "USA",
+      "operator": "Capella Space",
+      "sensor": "SAR",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 6.0 km",
+      "alt_before": 544.5,
+      "alt_after": 550.4,
+      "d_alt_km": 5.98,
+      "d_incl_deg": -0.0007,
+      "d_ecc": 0.000126,
+      "line1": "1 59444U 24066C   26197.42798986  .00005130  00000+0  34717-3 0  9995",
+      "line2": "2 59444  45.6012 101.4049 0002747  73.4558 286.6628 15.07675032116908",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "58296",
+      "name": "PELICAN-1",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.8 km",
+      "alt_before": 358.2,
+      "alt_after": 360.1,
+      "d_alt_km": 1.84,
+      "d_incl_deg": 0.0023,
+      "d_ecc": 0.000419,
+      "line1": "1 58296U 23174AS  26197.83856303  .00006429  00000+0  50104-4 0  9992",
+      "line2": "2 58296  97.4017 300.0203 0005785 199.5806 160.5236 15.72084807150822",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "65315",
+      "name": "PELICAN-3",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.1 km",
+      "alt_before": 450.5,
+      "alt_after": 449.4,
+      "d_alt_km": -1.07,
+      "d_incl_deg": 0.0006,
+      "d_ecc": 3.3e-05,
+      "line1": "1 65315U 25188A   26199.15221577  .00005346  00000+0  13037-3 0  9995",
+      "line2": "2 65315  97.1983 274.8460 0001975 117.9707 242.1740 15.41306176 50081",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "65316",
+      "name": "PELICAN-4",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.6 km",
+      "alt_before": 450.6,
+      "alt_after": 452.2,
+      "d_alt_km": 1.63,
+      "d_incl_deg": -0.0001,
+      "d_ecc": 6.6e-05,
+      "line1": "1 65316U 25188B   26199.17329892  .00004926  00000+0  12407-3 0  9990",
+      "line2": "2 65316  97.1991 275.0138 0001530  72.5905 287.5509 15.40357139 50089",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "66667",
+      "name": "PELICAN-5",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 3.3 km",
+      "alt_before": 478.3,
+      "alt_after": 475.0,
+      "d_alt_km": -3.26,
+      "d_incl_deg": 0.0017,
+      "d_ecc": -0.000132,
+      "line1": "1 66667U 25276B   26198.45961130  .00010564  00000+0  33735-3 0  9997",
+      "line2": "2 66667  97.4143 273.4342 0001514  15.2808 344.8479 15.32656374 35156",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "66703",
+      "name": "PELICAN-6",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.4 km",
+      "alt_before": 479.8,
+      "alt_after": 478.5,
+      "d_alt_km": -1.36,
+      "d_incl_deg": -0.0058,
+      "d_ecc": -5.8e-05,
+      "line1": "1 66703U 25276AP  26198.78805216  .00008317  00000+0  27591-3 0  9992",
+      "line2": "2 66703  97.3719 273.7540 0001858  36.2216 323.9151 15.31500068 35214",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68691",
+      "name": "JILIN GAOFEN OBJECT A",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.1 km",
+      "alt_before": 547.8,
+      "alt_after": 545.7,
+      "d_alt_km": -2.06,
+      "d_incl_deg": -0.0025,
+      "d_ecc": -0.000112,
+      "line1": "1 68691U 26080A   26198.71960546  .00001863  00000+0  12114-3 0  9999",
+      "line2": "2 68691  97.6607 274.1951 0010995 325.9072  34.1449 15.09211185 14269",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "43441",
+      "name": "ZHUHAI-1 OHS-02",
+      "country": "China",
+      "operator": "Zhuhai Orbital Control Engin",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.9 km",
+      "alt_before": 496.9,
+      "alt_after": 494.0,
+      "d_alt_km": -2.89,
+      "d_incl_deg": -0.0046,
+      "d_ecc": 0.000179,
+      "line1": "1 43441U 18040C   26199.29626036  .00004008  00000+0  15687-3 0  9991",
+      "line2": "2 43441  97.0361 221.6578 0011380 116.0865 244.1547 15.26293546119028",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "43440",
+      "name": "ZHUHAI-1 OVS-02",
+      "country": "China",
+      "operator": "Zhuhai Orbital Control Engin",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 2.6 km",
+      "alt_before": 499.4,
+      "alt_after": 496.7,
+      "d_alt_km": -2.64,
+      "d_incl_deg": -0.0036,
+      "d_ecc": 3.2e-05,
+      "line1": "1 43440U 18040B   26199.32899220  .00003740  00000+0  15069-3 0  9997",
+      "line2": "2 43440  97.0383 214.7182 0005326 127.9171 232.2550 15.25400544457461",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68697",
+      "name": "JILIN GAOFEN OBJECT G",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 2.6 km",
+      "alt_before": 544.0,
+      "alt_after": 546.7,
+      "d_alt_km": 2.63,
+      "d_incl_deg": -0.0014,
+      "d_ecc": -0.000111,
+      "line1": "1 68697U 26080G   26199.26656779  .00002234  00000+0  14549-3 0  9993",
+      "line2": "2 68697  97.6648 274.9024 0014425 324.2062  35.8199 15.08913176 14316",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68694",
+      "name": "JILIN GAOFEN OBJECT D",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.9 km",
+      "alt_before": 544.5,
+      "alt_after": 546.5,
+      "d_alt_km": 1.95,
+      "d_incl_deg": -0.0018,
+      "d_ecc": 5.8e-05,
+      "line1": "1 68694U 26080D   26199.23334104  .00002718  00000+0  17571-3 0  9997",
+      "line2": "2 68694  97.6647 274.7964 0016327 314.0589  45.9294 15.08974331 14326",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68693",
+      "name": "JILIN GAOFEN OBJECT C",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.2 km",
+      "alt_before": 547.9,
+      "alt_after": 546.7,
+      "d_alt_km": -1.2,
+      "d_incl_deg": -0.0024,
+      "d_ecc": -0.0001,
+      "line1": "1 68693U 26080C   26198.71884003  .00001932  00000+0  12646-3 0  9991",
+      "line2": "2 68693  97.6590 274.1766 0013165 305.9926  54.0081 15.08910570 14260",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68696",
+      "name": "JILIN GAOFEN OBJECT F",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 2.3 km",
+      "alt_before": 544.3,
+      "alt_after": 546.6,
+      "d_alt_km": 2.32,
+      "d_incl_deg": -0.0021,
+      "d_ecc": -0.000279,
+      "line1": "1 68696U 26080F   26199.28047348  .00002471  00000+0  16051-3 0  9993",
+      "line2": "2 68696  97.6602 274.8302 0012266 327.6328  32.4146 15.08920936 14313",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "44538",
+      "name": "ZHUHAI-1 03D",
+      "country": "China",
+      "operator": "Zhuhai Orbital Control Engin",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 11.2 km",
+      "alt_before": 430.8,
+      "alt_after": 419.6,
+      "d_alt_km": -11.19,
+      "d_incl_deg": 0.006,
+      "d_ecc": -7.3e-05,
+      "line1": "1 44538U 19060E   26199.32784132  .00018918  00000+0  32154-3 0  9991",
+      "line2": "2 44538  97.5407 350.6688 0007686 179.7708 180.3549 15.51465509380901",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "69017",
+      "name": "PELICAN-7",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 10.4 km",
+      "alt_before": 512.5,
+      "alt_after": 502.1,
+      "d_alt_km": -10.43,
+      "d_incl_deg": -0.0231,
+      "d_ecc": -0.000233,
+      "line1": "1 69017U 26100AP  26198.42730414  .00001731  00000+0  75225-4 0  9999",
+      "line2": "2 69017  97.3852  95.8400 0003349  88.3203 271.8417 15.23614969 11411",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68698",
+      "name": "JILIN GAOFEN OBJECT H",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 2.6 km",
+      "alt_before": 544.0,
+      "alt_after": 546.6,
+      "d_alt_km": 2.58,
+      "d_incl_deg": -0.0012,
+      "d_ecc": -2.4e-05,
+      "line1": "1 68698U 26080H   26198.73397818  .00002108  00000+0  13743-3 0  9996",
+      "line2": "2 68698  97.6635 274.3604 0014772 328.0239  32.0092 15.08938632 14230",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "44536",
+      "name": "ZHUHAI-1 03B",
+      "country": "China",
+      "operator": "Zhuhai Orbital Control Engin",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 10.9 km",
+      "alt_before": 418.0,
+      "alt_after": 407.1,
+      "d_alt_km": -10.88,
+      "d_incl_deg": 0.0077,
+      "d_ecc": -0.000133,
+      "line1": "1 44536U 19060C   26199.26566604  .00018349  00000+0  26717-3 0  9990",
+      "line2": "2 44536  97.5565 358.7553 0008627 194.4024 165.6985 15.55751515381152",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68692",
+      "name": "JILIN GAOFEN OBJECT B",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.8 km",
+      "alt_before": 544.8,
+      "alt_after": 546.7,
+      "d_alt_km": 1.81,
+      "d_incl_deg": -0.0017,
+      "d_ecc": 1.7e-05,
+      "line1": "1 68692U 26080B   26199.23263072  .00002640  00000+0  17108-3 0  9990",
+      "line2": "2 68692  97.6583 274.7191 0015668 302.0627  57.9079 15.08915122 14341",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "44539",
+      "name": "ZHUHAI-1 03E",
+      "country": "China",
+      "operator": "Zhuhai Orbital Control Engin",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 6.3 km",
+      "alt_before": 453.7,
+      "alt_after": 447.4,
+      "d_alt_km": -6.34,
+      "d_incl_deg": 0.0085,
+      "d_ecc": -0.00024,
+      "line1": "1 44539U 19060F   26199.33619591  .00009414  00000+0  22302-3 0  9994",
+      "line2": "2 44539  97.5652 350.3925 0004455 261.3306  98.7436 15.41983913380560",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "68695",
+      "name": "JILIN GAOFEN OBJECT E",
+      "country": "China",
+      "operator": "Chang Guang Satellite Techno",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 2.1 km",
+      "alt_before": 544.5,
+      "alt_after": 546.6,
+      "d_alt_km": 2.1,
+      "d_incl_deg": -0.0021,
+      "d_ecc": -0.000245,
+      "line1": "1 68695U 26080E   26199.21510588  .00002622  00000+0  16996-3 0  9992",
+      "line2": "2 68695  97.6631 274.7977 0013601 324.9722  35.0611 15.08936917 14304",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "69019",
+      "name": "PELICAN-9",
+      "country": "USA",
+      "operator": "PlanetLabs",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 7.3 km; inclination changed -0.045 deg",
+      "alt_before": 512.3,
+      "alt_after": 505.0,
+      "d_alt_km": -7.32,
+      "d_incl_deg": -0.0446,
+      "d_ecc": -0.000404,
+      "line1": "1 69019U 26100AR  26197.68286787  .00001130  00000+0  51503-4 0  9993",
+      "line2": "2 69019  97.3629  94.9294 0002248 111.6096 248.5380 15.22656941 11294",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "61232",
+      "name": "XINGSHIDAI 21 (SCA-2)",
+      "country": "China",
+      "operator": "Minospace",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 4.9 km",
+      "alt_before": 308.8,
+      "alt_after": 303.9,
+      "d_alt_km": -4.9,
+      "d_incl_deg": 0.0009,
+      "d_ecc": 0.000107,
+      "line1": "1 61232U 24173F   26199.27127027  .00270497  29423-4  82438-3 0  9997",
+      "line2": "2 61232  97.3488 298.3973 0004414 242.1863 117.8964 15.91972044102523",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "56943",
+      "name": "NUSAT-40",
+      "country": "Argentina",
+      "operator": "Satellogic",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude lowered 1.7 km",
+      "alt_before": 330.6,
+      "alt_after": 328.9,
+      "d_alt_km": -1.69,
+      "d_incl_deg": -0.0003,
+      "d_ecc": -1.8e-05,
+      "line1": "1 56943U 23084M   26199.25844714  .00100206  00000-0  46690-3 0  9993",
+      "line2": "2 56943  97.4868 348.3993 0003919 180.5425 179.5840 15.83053532173715",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "62640",
+      "name": "NUSAT-45",
+      "country": "Argentina",
+      "operator": "Satellogic",
+      "sensor": "Optical",
+      "from_date": "2026-07-16",
+      "to_date": "current",
+      "summary": "altitude raised 1.6 km",
+      "alt_before": 481.8,
+      "alt_after": 483.4,
+      "d_alt_km": 1.63,
+      "d_incl_deg": -0.0006,
+      "d_ecc": 6e-06,
+      "line1": "1 62640U 25009AH  26199.18688721  .00004518  00000-0  15897-3 0  9993",
+      "line2": "2 62640  97.3586 280.1071 0002015 168.2318 191.8970 15.29840571 83664",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "61232",
+      "name": "XINGSHIDAI 21 (SCA-2)",
+      "country": "China",
+      "operator": "Minospace",
+      "sensor": "Optical",
+      "from_date": "2026-07-14",
+      "to_date": "2026-07-16",
+      "summary": "altitude lowered 2.1 km",
+      "alt_before": 310.9,
+      "alt_after": 308.8,
+      "d_alt_km": -2.14,
+      "d_incl_deg": 0.0003,
+      "d_ecc": 3.4e-05,
+      "line1": "1 61232U 24173F   26196.18955395  .00272000  29140-4  90665-3 0  9990",
+      "line2": "2 61232  97.3479 295.0586 0003342 239.5900 120.5043 15.90220526102033",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "40298",
+      "name": "ASNARO",
+      "country": "Japan",
+      "operator": "NEC / USEF",
+      "sensor": "Panchromatic",
+      "from_date": "2026-07-14",
+      "to_date": "2026-07-16",
+      "summary": "altitude raised 1.3 km",
+      "alt_before": 513.5,
+      "alt_after": 514.8,
+      "d_alt_km": 1.3,
+      "d_incl_deg": 0.0,
+      "d_ecc": -0.000196,
+      "line1": "1 40298U 14070A   26196.93445565  .00004049  00000-0  19446-3 0  9994",
+      "line2": "2 40298  97.3448 272.2767 0004810  83.9860 276.1923 15.19386652648374",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "56943",
+      "name": "NUSAT-40",
+      "country": "Argentina",
+      "operator": "Satellogic",
+      "sensor": "Optical",
+      "from_date": "2026-07-14",
+      "to_date": "2026-07-16",
+      "summary": "altitude lowered 0.8 km",
+      "alt_before": 331.5,
+      "alt_after": 330.6,
+      "d_alt_km": -0.83,
+      "d_incl_deg": 0.0009,
+      "d_ecc": -1e-06,
+      "line1": "1 56943U 23084M   26196.28693968  .00110286  00000-0  52772-3 0  9993",
+      "line2": "2 56943  97.4871 345.1594 0004102 188.3237 171.7964 15.82453201173248",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "60500",
+      "name": "NUSAT-49",
+      "country": "Argentina",
+      "operator": "Satellogic",
+      "sensor": "Optical",
+      "from_date": "2026-07-14",
+      "to_date": "2026-07-16",
+      "summary": "altitude raised 1.7 km",
+      "alt_before": 481.9,
+      "alt_after": 483.6,
+      "d_alt_km": 1.74,
+      "d_incl_deg": 0.0002,
+      "d_ecc": 3.1e-05,
+      "line1": "1 60500U 24149AJ  26196.18946143  .00002557  00000-0  91264-4 0  9996",
+      "line2": "2 60500  97.3783 277.2885 0002689 166.4969 193.6344 15.29782935106418",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "62900",
+      "name": "LEGION 5",
+      "country": "USA",
+      "operator": "Maxar",
+      "sensor": "Panchromatic",
+      "from_date": "2026-07-14",
+      "to_date": "2026-07-16",
+      "summary": "altitude raised 1.1 km",
+      "alt_before": 524.9,
+      "alt_after": 526.0,
+      "d_alt_km": 1.11,
+      "d_incl_deg": 0.0005,
+      "d_ecc": -3.8e-05,
+      "line1": "1 62900U 25025A   26196.92950691  .00002172  00000-0  12570-3 0  9996",
+      "line2": "2 62900  45.0004 147.2786 0008009 293.8017  66.2022 15.15700623 78850",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "38248",
+      "name": "RISAT-1",
+      "country": "India",
+      "operator": "Indian Space Research Organi",
+      "sensor": "SAR",
+      "from_date": "2026-07-13",
+      "to_date": "2026-07-14",
+      "summary": "altitude lowered 1.1 km",
+      "alt_before": 368.2,
+      "alt_after": 367.1,
+      "d_alt_km": -1.12,
+      "d_incl_deg": 0.0009,
+      "d_ecc": -2.4e-05,
+      "line1": "1 38248U 12017A   26194.63286847  .00042027  00000-0  35537-3 0  9993",
+      "line2": "2 38248  97.4345 243.9325 0002280  95.3500 264.8022 15.69637753786222",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "44389",
+      "name": "ICEYE-X5",
+      "country": "Finland",
+      "operator": "ICEYE",
+      "sensor": "SAR",
+      "from_date": "2026-07-13",
+      "to_date": "2026-07-14",
+      "summary": "altitude lowered 0.8 km",
+      "alt_before": 402.4,
+      "alt_after": 401.6,
+      "d_alt_km": -0.83,
+      "d_incl_deg": -0.0003,
+      "d_ecc": 1.7e-05,
+      "line1": "1 44389U 19038C   26194.88799519  .00035007  00000-0  47299-3 0  9996",
+      "line2": "2 44389  97.8678 252.3129 0007723 153.1772 206.9882 15.57656712387114",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "61232",
+      "name": "XINGSHIDAI 21 (SCA-2)",
+      "country": "China",
+      "operator": "Minospace",
+      "sensor": "Optical",
+      "from_date": "2026-07-13",
+      "to_date": "2026-07-14",
+      "summary": "altitude lowered 6.1 km",
+      "alt_before": 317.0,
+      "alt_after": 310.9,
+      "d_alt_km": -6.06,
+      "d_incl_deg": -0.0017,
+      "d_ecc": 7e-05,
+      "line1": "1 61232U 24173F   26194.80483373  .00240738  23003-4  83409-3 0  9992",
+      "line2": "2 61232  97.3476 293.5612 0003006 235.2436 124.8554 15.89457256101816",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "56943",
+      "name": "NUSAT-40",
+      "country": "Argentina",
+      "operator": "Satellogic",
+      "sensor": "Optical",
+      "from_date": "2026-07-13",
+      "to_date": "2026-07-14",
+      "summary": "altitude lowered 2.4 km",
+      "alt_before": 333.9,
+      "alt_after": 331.5,
+      "d_alt_km": -2.43,
+      "d_incl_deg": 0.0,
+      "d_ecc": -2.7e-05,
+      "line1": "1 56943U 23084M   26194.89562832  .00111427  00000-0  54038-3 0  9998",
+      "line2": "2 56943  97.4862 343.6443 0004111 190.0957 170.0230 15.82159999173024",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "60453",
+      "name": "LEGION 4",
+      "country": "USA",
+      "operator": "Maxar",
+      "sensor": "Panchromatic",
+      "from_date": "2026-07-13",
+      "to_date": "2026-07-14",
+      "summary": "altitude raised 1.6 km",
+      "alt_before": 524.4,
+      "alt_after": 526.1,
+      "d_alt_km": 1.64,
+      "d_incl_deg": 0.0004,
+      "d_ecc": -0.000252,
+      "line1": "1 60453U 24146B   26194.82039762  .00002286  00000-0  13171-3 0  9998",
+      "line2": "2 60453  45.0030 339.6246 0008930 105.1090 255.0777 15.15675651104911",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "61232",
+      "name": "XINGSHIDAI 21 (SCA-2)",
+      "country": "China",
+      "operator": "Minospace",
+      "sensor": "Optical",
+      "from_date": "2026-07-09",
+      "to_date": "2026-07-10",
+      "summary": "altitude lowered 0.9 km",
+      "alt_before": 317.9,
+      "alt_after": 317.0,
+      "d_alt_km": -0.94,
+      "d_incl_deg": 0.0002,
+      "d_ecc": 3e-06,
+      "line1": "1 61232U 24173F   26190.58391469  .00262372  00000-0  97989-3 0  9991",
+      "line2": "2 61232  97.3493 289.0069 0002306 229.5710 130.5361 15.87296706101149",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "56943",
+      "name": "NUSAT-40",
+      "country": "Argentina",
+      "operator": "Satellogic",
+      "sensor": "Optical",
+      "from_date": "2026-07-09",
+      "to_date": "2026-07-10",
+      "summary": "altitude lowered 1.6 km",
+      "alt_before": 335.5,
+      "alt_after": 333.9,
+      "d_alt_km": -1.57,
+      "d_incl_deg": 0.0002,
+      "d_ecc": -9e-06,
+      "line1": "1 56943U 23084M   26190.84670181  .00112196  00000-0  56600-3 0  9997",
+      "line2": "2 56943  97.4862 339.2384 0004380 198.0965 162.0148 15.81300042172387",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "61232",
+      "name": "XINGSHIDAI 21 (SCA-2)",
+      "country": "China",
+      "operator": "Minospace",
+      "sensor": "Optical",
+      "from_date": "2026-07-07",
+      "to_date": "2026-07-09",
+      "summary": "altitude lowered 3.7 km",
+      "alt_before": 321.6,
+      "alt_after": 317.9,
+      "d_alt_km": -3.66,
+      "d_incl_deg": 0.001,
+      "d_ecc": 4.3e-05,
+      "line1": "1 61232U 24173F   26189.95342282  .00303149  00000-0  11454-2 0  9999",
+      "line2": "2 61232  97.3491 288.3275 0002277 222.5525 137.5571 15.86961599101049",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "40536",
+      "name": "KOMPSAT-3A",
+      "country": "South Korea",
+      "operator": "KARI",
+      "sensor": "Panchromatic",
+      "from_date": "2026-07-02",
+      "to_date": "2026-07-06",
+      "summary": "altitude lowered 1.2 km",
+      "alt_before": 410.5,
+      "alt_after": 409.2,
+      "d_alt_km": -1.25,
+      "d_incl_deg": 0.0011,
+      "d_ecc": -1.8e-05,
+      "line1": "1 40536U 15014A   26187.23201777  .00025669  00000+0  35674-3 0  9997",
+      "line2": "2 40536  97.6894 179.9994 0056978 107.1554 253.5949 15.55028330624774",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    },
+    {
+      "norad": "40362",
+      "name": "YAOGAN-26",
+      "country": "China",
+      "operator": "PLA / CNSA",
+      "sensor": "Optical Military",
+      "from_date": "2026-07-02",
+      "to_date": "2026-07-06",
+      "summary": "altitude lowered 1.0 km",
+      "alt_before": 430.2,
+      "alt_after": 429.2,
+      "d_alt_km": -0.99,
+      "d_incl_deg": 0.0014,
+      "d_ecc": -0.000121,
+      "line1": "1 40362U 14088A   26187.27097663  .00026074  00000+0  49651-3 0  9996",
+      "line2": "2 40362  97.0648 187.0421 0003223  19.6981 340.4395 15.48178889640656",
+      "targets": {
+        "reach_km": 0,
+        "reach_note": "(not analysed)",
+        "sites": [],
+        "total_sites": 0
+      }
+    }
+  ]
+}

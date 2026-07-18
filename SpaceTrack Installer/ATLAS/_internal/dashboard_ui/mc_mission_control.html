@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#05070E;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+.dv-turn{padding:40px 44px 32px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}
+.dv-tid{font:600 10px 'JetBrains Mono',monospace;padding:3px 7px;background:#12151C;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 14px/1.2 Inter,sans-serif;color:#12151C}
+.dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.dv-oid{font:600 11px 'JetBrains Mono',monospace;padding:3px 8px;background:rgba(0,0,0,.09);color:#12151C;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:10px;font:400 12.5px/1.4 Inter,sans-serif;color:rgba(0,0,0,.55);max-width:1400px}
+.dv-olabel b{font-weight:700;color:#12151C}
+.dv-card{max-width:100%;border-radius:16px;box-shadow:0 18px 50px rgba(10,15,25,.16);overflow:hidden}
+.dv-opt:target .dv-oid{background:#2E6BF0;color:#fff}
+.dv-next{margin:28px 0 0;font:13px/1.6 Inter,sans-serif;color:rgba(0,0,0,.5)}
+.dv-next a{color:#2E6BF0;text-decoration:none}
+a{text-decoration:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;position:relative">
+
+<!-- ===== OPTION 1A: MISSION CONTROL ===== -->
+<sc-if value="{{ isMission }}" hint-placeholder-val="{{ true }}">
+<div style="width:100%;min-height:100vh;background:#070B15;color:#E7EDF7;font-family:Inter,sans-serif">
+
+  <!-- status bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 26px;background:#0A0F1D;border-bottom:1px solid #1A2740">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#34D3E0,#2E6BF0);display:flex;align-items:center;justify-content:center;color:#04121a"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1">satellite_alt</span></div>
+      <span style="font-weight:800;letter-spacing:.14em;font-size:15px">ATLAS</span>
+      <span style="font:500 10px 'JetBrains Mono',monospace;color:#5D6E8C;letter-spacing:.18em">ORBITAL&nbsp;COMMAND&nbsp;·&nbsp;SATELLITE&nbsp;&amp;&nbsp;LAUNCH&nbsp;TELEMETRY</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;font:500 11px 'JetBrains Mono',monospace;color:#8A99B4">
+      <span style="display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#34D08A;box-shadow:0 0 8px #34D08A;animation:pulse 2s infinite"></span>SIGNAL LOCK</span>
+      <span style="color:#E7EDF7">2026-07-06 &nbsp;15:38 PKT</span>
+      <span style="padding:5px 11px;border:1px solid #26344F;border-radius:7px;display:flex;align-items:center;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1">bolt</span>AUTO-SET</span>
+      <span style="color:#5D6E8C;letter-spacing:.14em">by TATARI</span>
+    </div>
+  </div>
+
+  <div style="padding:26px">
+    <!-- title row -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#34D3E0">calendar_month</span>
+          <h1 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em">15-Day HiRes EO Forecast</h1>
+        </div>
+        <p style="margin:9px 0 0;font:500 12px 'JetBrains Mono',monospace;color:#5D6E8C;letter-spacing:.04em">HiRes EO · Pakistan-airspace · 15-day window · daily blind windows · propagator sgp4</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid #26344F;background:#0E1524;color:#B9C6DD;font:600 13px Inter;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">description</span>Generate report</button>
+        <button style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:10px;border:1px solid transparent;background:#34D3E0;color:#03202a;font:700 13px Inter;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">refresh</span>Refresh forecast</button>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:22px">
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:14px;padding:16px 16px 15px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:#34D3E0"></div>
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#8A99B4;letter-spacing:.12em;text-transform:uppercase">Satellites tracked</div>
+        <div style="font:700 34px 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:8px 0 4px">47</div>
+        <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#5D6E8C">Optical · SAR · Military</div>
+      </div>
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:14px;padding:16px 16px 15px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:#8B7CF0"></div>
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#8A99B4;letter-spacing:.12em;text-transform:uppercase">India passes · 15d</div>
+        <div style="font:700 34px 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:8px 0 4px;color:#8B7CF0">214</div>
+        <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#5D6E8C">151 overhead · 63 tilt</div>
+      </div>
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:14px;padding:16px 16px 15px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:#F2B34B"></div>
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#8A99B4;letter-spacing:.12em;text-transform:uppercase">SAR passes · 15d</div>
+        <div style="font:700 34px 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:8px 0 4px;color:#F2B34B">1104</div>
+        <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#5D6E8C">380 SAR · 724 military</div>
+      </div>
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:14px;padding:16px 16px 15px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:#34D08A"></div>
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#8A99B4;letter-spacing:.12em;text-transform:uppercase">Other countries · 15d</div>
+        <div style="font:700 34px 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:8px 0 4px;color:#34D08A">1322</div>
+        <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#5D6E8C">737 overhead · 585 tilt</div>
+      </div>
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:14px;padding:16px 16px 15px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:#F0656A"></div>
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#8A99B4;letter-spacing:.12em;text-transform:uppercase">Blind time · 15d</div>
+        <div style="font:700 34px 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:8px 0 4px;color:#F0656A">252<span style="font-size:17px;color:#8A99B4"> h</span></div>
+        <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#5D6E8C">70% unobserved</div>
+      </div>
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:14px;padding:16px 16px 15px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;width:100%;height:2px;background:#2E6BF0"></div>
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#8A99B4;letter-spacing:.12em;text-transform:uppercase">Blind time · today</div>
+        <div style="font:700 34px 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:8px 0 4px;color:#2E6BF0">16.6<span style="font-size:17px;color:#8A99B4"> h</span></div>
+        <div style="font:500 10.5px 'JetBrains Mono',monospace;color:#5D6E8C">69% of 24 h</div>
+      </div>
+    </div>
+
+    <!-- main grid -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px">
+      <!-- heatmap -->
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:16px;padding:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div>
+            <div style="font-size:15px;font-weight:700">15-Day Blind Calendar</div>
+            <div style="font:500 11px 'JetBrains Mono',monospace;color:#5D6E8C;margin-top:3px">hover a cell for the 24-h pass timeline</div>
+          </div>
+          <div style="display:flex;gap:14px;font:500 10.5px 'JetBrains Mono',monospace;color:#8A99B4">
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#34D08A"></span>observed</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#291320"></span>blind</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#9B7CF0"></span>SAR</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#F0656A"></span>military</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ heatA }}" as="row" hint-placeholder-count="10">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:44px;font:500 10px 'JetBrains Mono',monospace;color:#5D6E8C">{{ row.day }}</span>
+              <div style="display:flex;gap:2px;flex:1">
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="34">
+                  <div style="flex:1;height:16px;border-radius:2px;background:{{ cell.c }}"></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid #1A2740;font:500 11px 'JetBrains Mono',monospace">
+          <span style="color:#34D08A">+6 new</span><span style="color:#F0656A">−4 removed</span><span style="color:#8A99B4">~0 shifted</span><span style="color:#8A99B4">blind +0 min</span><span style="color:#5D6E8C;margin-left:auto">compared to 2026-07-02</span>
+        </div>
+      </div>
+      <!-- donut -->
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:16px;padding:20px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:2px">Passes by country</div>
+        <div style="font:500 11px 'JetBrains Mono',monospace;color:#5D6E8C;margin-bottom:8px">15-day window</div>
+        <div style="display:flex;align-items:center;gap:18px">
+          <div style="position:relative;width:150px;height:150px;flex:none">
+            <svg viewBox="0 0 130 130" style="width:150px;height:150px;transform:rotate(-90deg)">
+              <circle cx="65" cy="65" r="52" fill="none" stroke="#16203A" stroke-width="15"/>
+              <sc-for list="{{ segsA }}" as="s" hint-placeholder-count="5">
+                <circle cx="65" cy="65" r="52" fill="none" stroke="{{ s.color }}" stroke-width="15" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.offset }}"/>
+              </sc-for>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="font:700 26px 'JetBrains Mono',monospace">{{ donutTotal }}</div>
+              <div style="font:500 9px 'JetBrains Mono',monospace;color:#5D6E8C;letter-spacing:.1em">TOTAL PASSES</div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ segsA }}" as="s" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:9px;font:500 12px 'JetBrains Mono',monospace">
+                <span style="width:9px;height:9px;border-radius:2px;background:{{ s.color }}"></span>
+                <span style="color:#B9C6DD;flex:1">{{ s.label }}</span>
+                <span style="color:#E7EDF7">{{ s.val }}</span>
+                <span style="color:#5D6E8C;width:34px;text-align:right">{{ s.pct }}%</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- trend + table -->
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:18px">
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:16px;padding:20px">
+        <div style="font-size:15px;font-weight:700">Other-country passes</div>
+        <div style="font:500 11px 'JetBrains Mono',monospace;color:#5D6E8C;margin:3px 0 14px">15-day trend · daily</div>
+        <svg viewBox="0 0 760 190" style="width:100%;height:auto;color:#34D3E0;display:block">
+          <defs><linearGradient id="ga1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0.26"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          <path d="{{ areaA }}" fill="url(#ga1a)"/>
+          <path d="{{ pathA }}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="{{ dotAX }}" cy="{{ dotAY }}" r="4.5" fill="#070B15" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font:500 11px 'JetBrains Mono',monospace;color:#5D6E8C"><span>peak 140/day</span><span style="color:#34D08A">▲ +8.4%</span></div>
+      </div>
+      <div style="background:#0E1524;border:1px solid #1A2740;border-radius:16px;padding:20px;overflow:hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div style="font-size:15px;font-weight:700">Daily forecast</div>
+          <div style="display:flex;gap:6px">
+            <span style="font:500 10px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:6px;background:#152447;color:#34D3E0">CHINA</span>
+            <span style="font:500 10px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:6px;background:#14203A;color:#8A99B4">USA</span>
+            <span style="font:500 10px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:6px;background:#14203A;color:#8A99B4">ISRAEL</span>
+            <span style="font:500 10px 'JetBrains Mono',monospace;padding:5px 9px;border-radius:6px;background:#14203A;color:#8A99B4">INDIA</span>
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font:500 12px 'JetBrains Mono',monospace">
+          <thead>
+            <tr style="color:#5D6E8C;text-align:right">
+              <th style="text-align:left;font-weight:600;padding:0 0 10px;letter-spacing:.05em">DATE</th>
+              <th style="font-weight:600;padding:0 0 10px">IN OVER</th>
+              <th style="font-weight:600;padding:0 0 10px">IN TILT</th>
+              <th style="font-weight:600;padding:0 0 10px">OT OVER</th>
+              <th style="font-weight:600;padding:0 0 10px">OT TILT</th>
+              <th style="font-weight:600;padding:0 0 10px">SATS</th>
+              <th style="font-weight:600;padding:0 0 10px">BLIND</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ forecast }}" as="r" hint-placeholder-count="8">
+              <tr style="text-align:right;border-top:1px solid #16203A;background:{{ r.rowBgA }}">
+                <td style="text-align:left;padding:9px 0;color:#E7EDF7">{{ r.date }}</td>
+                <td style="padding:9px 0;color:#8B7CF0">{{ r.inOver }}</td>
+                <td style="padding:9px 0;color:#B9C6DD">{{ r.inTilt }}</td>
+                <td style="padding:9px 0;color:#34D08A">{{ r.otOver }}</td>
+                <td style="padding:9px 0;color:#B9C6DD">{{ r.otTilt }}</td>
+                <td style="padding:9px 0;color:#B9C6DD">{{ r.sats }}</td>
+                <td style="padding:9px 0;color:#F0656A">{{ r.blind }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== OPTION 1B: DAYLIGHT OPS ===== -->
+<sc-if value="{{ isDaylight }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;min-height:100vh;background:#F6F8FC;color:#0E1726;font-family:Inter,sans-serif">
+
+  <!-- top bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 26px;background:#FFFFFF;border-bottom:1px solid #E7ECF3">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:28px;height:28px;border-radius:8px;background:#2E6BF0;display:flex;align-items:center;justify-content:center;color:#fff"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">satellite_alt</span></div>
+      <span style="font-weight:700;font-size:16px;letter-spacing:-.01em">ATLAS</span>
+      <span style="font:500 12px 'JetBrains Mono',monospace;color:#9AA6B8">/ Orbital Command</span>
+    </div>
+    <div style="flex:1;max-width:360px;margin:0 28px;display:flex;align-items:center;gap:9px;height:38px;padding:0 14px;background:#F1F4F9;border:1px solid #E7ECF3;border-radius:10px;color:#9AA6B8">
+      <span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">search</span>
+      <span style="font:400 13px Inter">Search satellites, passes, reports…</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;color:#5B6B82">
+      <span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">notifications</span>
+      <span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">settings</span>
+      <div style="display:flex;align-items:center;gap:9px;padding-left:14px;border-left:1px solid #E7ECF3">
+        <div style="width:32px;height:32px;border-radius:50%;background:#2E6BF0;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px Inter">TA</div>
+        <div style="line-height:1.2"><div style="font:600 12.5px Inter">Tatari Ops</div><div style="font:500 10.5px Inter;color:#9AA6B8">Analyst</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:26px">
+    <!-- title + controls -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+      <div>
+        <h1 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em">15-Day HiRes EO Forecast</h1>
+        <p style="margin:7px 0 0;font-size:13px;color:#5B6B82">Pakistan-airspace observation windows · propagator sgp4 · updated 2 min ago</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="display:flex;background:#EEF1F7;border-radius:10px;padding:3px">
+          <span style="font:600 12px Inter;padding:7px 13px;border-radius:7px;background:#fff;color:#0E1726;box-shadow:0 1px 2px rgba(16,24,40,.08)">Forecast</span>
+          <span style="font:600 12px Inter;padding:7px 13px;color:#5B6B82">Charts</span>
+          <span style="font:600 12px Inter;padding:7px 13px;color:#5B6B82">Tracker</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;height:38px;padding:0 13px;background:#fff;border:1px solid #E7ECF3;border-radius:10px;font:600 12.5px Inter;color:#0E1726"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1;color:#5B6B82">calendar_today</span>Jul 6 – Jul 20</div>
+        <button style="display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:none;background:#2E6BF0;color:#fff;font:600 13px Inter;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">download</span>Export</button>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:20px">
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 11px Inter;color:#5B6B82">Satellites tracked</span><span style="width:30px;height:30px;border-radius:9px;background:#EAF0FE;color:#2E6BF0;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1">satellite_alt</span></span></div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px">47</div>
+        <div style="font:500 11px Inter;color:#9AA6B8">Optical · SAR · Military</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 11px Inter;color:#5B6B82">India passes · 15d</span><span style="font:600 11px Inter;color:#17976A;background:#E6F5EF;padding:3px 7px;border-radius:6px">▲ 4.1%</span></div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px">214</div>
+        <div style="font:500 11px Inter;color:#9AA6B8">151 overhead · 63 tilt</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 11px Inter;color:#5B6B82">SAR passes · 15d</span><span style="font:600 11px Inter;color:#17976A;background:#E6F5EF;padding:3px 7px;border-radius:6px">▲ 6.0%</span></div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px">1,104</div>
+        <div style="font:500 11px Inter;color:#9AA6B8">380 SAR · 724 military</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 11px Inter;color:#5B6B82">Other countries · 15d</span><span style="font:600 11px Inter;color:#17976A;background:#E6F5EF;padding:3px 7px;border-radius:6px">▲ 3.3%</span></div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px">1,322</div>
+        <div style="font:500 11px Inter;color:#9AA6B8">737 overhead · 585 tilt</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 11px Inter;color:#5B6B82">Blind time · 15d</span><span style="font:600 11px Inter;color:#E5484D;background:#FCE9EA;padding:3px 7px;border-radius:6px">70%</span></div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px">252 h</div>
+        <div style="font:500 11px Inter;color:#9AA6B8">of 360 h total</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:600 11px Inter;color:#5B6B82">Blind time · today</span><span style="font:600 11px Inter;color:#D98A2B;background:#FBF0E1;padding:3px 7px;border-radius:6px">69%</span></div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px">16.6 h</div>
+        <div style="font:500 11px Inter;color:#9AA6B8">of 24 h · 1 long gap</div>
+      </div>
+    </div>
+
+    <!-- charts row -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px">
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px">
+          <div><div style="font-size:15px;font-weight:700">Daily passes</div><div style="font:500 12px Inter;color:#9AA6B8;margin-top:3px">Other-country overhead + tilt passes per day</div></div>
+          <div style="display:flex;gap:14px;font:500 11.5px Inter;color:#5B6B82"><span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:2px;background:#2E6BF0"></span>passes</span></div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:150px">
+          <sc-for list="{{ barsB }}" as="b" hint-placeholder-count="15">
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">
+              <div style="height:{{ b.h }}px;background:linear-gradient(180deg,#2E6BF0,#6E9CF7);border-radius:5px 5px 0 0"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font:500 10.5px 'JetBrains Mono',monospace;color:#9AA6B8"><span>07-06</span><span>07-10</span><span>07-13</span><span>07-16</span><span>07-20</span></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:15px;font-weight:700;margin-bottom:14px">Passes by country</div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="position:relative;width:132px;height:132px;flex:none">
+            <svg viewBox="0 0 130 130" style="width:132px;height:132px;transform:rotate(-90deg)">
+              <circle cx="65" cy="65" r="52" fill="none" stroke="#EEF1F7" stroke-width="15"/>
+              <sc-for list="{{ segsB }}" as="s" hint-placeholder-count="5">
+                <circle cx="65" cy="65" r="52" fill="none" stroke="{{ s.color }}" stroke-width="15" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.offset }}"/>
+              </sc-for>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="font-size:22px;font-weight:700">1,322</div>
+              <div style="font:600 9px Inter;color:#9AA6B8;letter-spacing:.06em">TOTAL</div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ segsB }}" as="s" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:9px;font:500 12px Inter">
+                <span style="width:9px;height:9px;border-radius:2px;background:{{ s.color }}"></span>
+                <span style="color:#5B6B82;flex:1">{{ s.label }}</span>
+                <span style="color:#0E1726;font-weight:600">{{ s.val }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- table + heat strip -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div style="font-size:15px;font-weight:700">Daily forecast</div>
+          <span style="font:600 12px Inter;color:#2E6BF0;display:flex;align-items:center;gap:5px">View all<span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1">chevron_right</span></span>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font:500 12.5px Inter">
+          <thead>
+            <tr style="color:#9AA6B8;text-align:right">
+              <th style="text-align:left;font-weight:600;padding:0 0 11px">Date</th>
+              <th style="font-weight:600;padding:0 0 11px">IN over</th>
+              <th style="font-weight:600;padding:0 0 11px">IN tilt</th>
+              <th style="font-weight:600;padding:0 0 11px">Other over</th>
+              <th style="font-weight:600;padding:0 0 11px">Other tilt</th>
+              <th style="font-weight:600;padding:0 0 11px">Sats</th>
+              <th style="font-weight:600;padding:0 0 11px">Blind</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ forecast }}" as="r" hint-placeholder-count="8">
+              <tr style="text-align:right;border-top:1px solid #F0F3F8">
+                <td style="text-align:left;padding:10px 0;color:#0E1726;font-weight:600;font-family:'JetBrains Mono',monospace">{{ r.date }}</td>
+                <td style="padding:10px 0;color:#5B6B82">{{ r.inOver }}</td>
+                <td style="padding:10px 0;color:#5B6B82">{{ r.inTilt }}</td>
+                <td style="padding:10px 0;color:#5B6B82">{{ r.otOver }}</td>
+                <td style="padding:10px 0;color:#5B6B82">{{ r.otTilt }}</td>
+                <td style="padding:10px 0;color:#5B6B82">{{ r.sats }}</td>
+                <td style="padding:10px 0"><span style="color:#E5484D;font-weight:600">{{ r.blind }}</span></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <div style="background:#fff;border:1px solid #E7ECF3;border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:15px;font-weight:700;margin-bottom:3px">Blind windows</div>
+        <div style="font:500 12px Inter;color:#9AA6B8;margin-bottom:16px">15-day coverage map</div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <sc-for list="{{ heatB }}" as="row" hint-placeholder-count="10">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:40px;font:500 9.5px 'JetBrains Mono',monospace;color:#9AA6B8">{{ row.day }}</span>
+              <div style="display:flex;gap:2px;flex:1">
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="34">
+                  <div style="flex:1;height:13px;border-radius:2px;background:{{ cell.c }}"></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;font:500 11px Inter;color:#5B6B82">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:2px;background:#17976A"></span>observed</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:2px;background:#FBE7EB"></span>blind</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:2px;background:#7C5CD6"></span>SAR</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== OPTION 1C: COMMAND DECK ===== -->
+<sc-if value="{{ isCommand }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;min-height:100vh;background:radial-gradient(1200px 600px at 30% 0%,#0C1424 0%,#05070E 70%);color:#EAF2FF;font-family:Inter,sans-serif">
+
+  <!-- top strip -->
+  <div style="display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 28px;border-bottom:1px solid rgba(69,224,160,.14)">
+    <div style="display:flex;align-items:center;gap:13px">
+      <span style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;color:#45E0A0">radar</span>
+      <span style="font-weight:800;letter-spacing:.16em;font-size:15px">ATLAS</span>
+      <span style="font:600 10px 'JetBrains Mono',monospace;color:#45E0A0;letter-spacing:.2em;padding:4px 9px;border:1px solid rgba(69,224,160,.3);border-radius:6px">COMMAND DECK</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:22px;font:600 11px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.08em">
+      <span style="display:flex;align-items:center;gap:7px;color:#45E0A0"><span style="width:7px;height:7px;border-radius:50%;background:#45E0A0;box-shadow:0 0 10px #45E0A0;animation:pulse 1.6s infinite"></span>LIVE · 15:38 PKT</span>
+      <span>SIGNAL LOCK</span>
+      <span style="color:#4C9BFF">sgp4</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 380px;gap:0">
+    <!-- LEFT: radar + strip -->
+    <div style="padding:28px 26px 30px;border-right:1px solid rgba(69,224,160,.1)">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+        <h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em">Orbital Coverage — Pakistan Airspace</h1>
+        <span style="font:600 11px 'JetBrains Mono',monospace;color:#7E90AD">15-DAY WINDOW · 2026-07-06 → 07-20</span>
+      </div>
+      <p style="margin:0 0 14px;font:500 12px 'JetBrains Mono',monospace;color:#4C6383">real-time SGP4 propagation · optical + SAR + military constellation</p>
+
+      <!-- radar scope -->
+      <div style="position:relative;width:100%;height:430px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,rgba(69,224,160,.06),transparent 62%);border-radius:16px;overflow:hidden;border:1px solid rgba(69,224,160,.1)">
+        <div style="position:relative;width:400px;height:400px">
+          <svg viewBox="0 0 400 400" style="width:400px;height:400px;position:absolute;inset:0">
+            <g fill="none" stroke="#45E0A0">
+              <circle cx="200" cy="200" r="60" stroke-opacity="0.16"/>
+              <circle cx="200" cy="200" r="120" stroke-opacity="0.14"/>
+              <circle cx="200" cy="200" r="180" stroke-opacity="0.12"/>
+              <circle cx="200" cy="200" r="196" stroke-opacity="0.28" stroke-width="1.5"/>
+            </g>
+            <g stroke="#45E0A0" stroke-opacity="0.1">
+              <line x1="200" y1="4" x2="200" y2="396"/>
+              <line x1="4" y1="200" x2="396" y2="200"/>
+              <line x1="60" y1="60" x2="340" y2="340"/>
+              <line x1="340" y1="60" x2="60" y2="340"/>
+            </g>
+            <ellipse cx="200" cy="200" rx="196" ry="86" fill="none" stroke="#4C9BFF" stroke-opacity="0.4" stroke-dasharray="5 7" transform="rotate(-24 200 200)"/>
+          </svg>
+          <!-- sweep -->
+          <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(69,224,160,0) 0deg,rgba(69,224,160,0) 300deg,rgba(69,224,160,.32) 358deg,rgba(69,224,160,0) 360deg);animation:spin 5s linear infinite"></div>
+          <!-- blips -->
+          <sc-for list="{{ blips }}" as="b" hint-placeholder-count="14">
+            <div style="position:absolute;left:{{ b.x }}%;top:{{ b.y }}%;width:{{ b.s }}px;height:{{ b.s }}px;border-radius:50%;background:{{ b.c }};box-shadow:0 0 10px {{ b.c }};transform:translate(-50%,-50%)"></div>
+          </sc-for>
+          <!-- center readout -->
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center">
+            <div style="font:700 40px 'JetBrains Mono',monospace;color:#45E0A0;text-shadow:0 0 18px rgba(69,224,160,.4);line-height:1">47</div>
+            <div style="font:600 10px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.18em;margin-top:4px">SATELLITES<br>TRACKED</div>
+          </div>
+          <div style="position:absolute;left:50%;top:2px;transform:translateX(-50%);font:600 9px 'JetBrains Mono',monospace;color:#4C6383">N</div>
+          <div style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:600 9px 'JetBrains Mono',monospace;color:#4C6383">S</div>
+        </div>
+      </div>
+
+      <!-- blind strip -->
+      <div style="margin-top:22px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px">
+          <span style="font:600 11px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.14em">BLIND WINDOWS · 15D · 70% UNOBSERVED</span>
+          <div style="display:flex;gap:12px;font:500 10px 'JetBrains Mono',monospace;color:#7E90AD">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#45E0A0"></span>observed</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#131a2b"></span>blind</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#4C9BFF"></span>SAR</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <sc-for list="{{ heatC }}" as="row" hint-placeholder-count="10">
+            <div style="display:flex;gap:2px">
+              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="34">
+                <div style="flex:1;height:12px;border-radius:2px;background:{{ cell.c }}"></div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT rail -->
+    <div style="padding:24px 24px 28px;display:flex;flex-direction:column;gap:14px">
+      <!-- blind today ring -->
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px;display:flex;align-items:center;gap:16px">
+        <div style="position:relative;width:78px;height:78px;flex:none">
+          <svg viewBox="0 0 80 80" style="width:78px;height:78px;transform:rotate(-90deg)">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,92,122,.18)" stroke-width="9"/>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#FF5C7A" stroke-width="9" stroke-linecap="round" stroke-dasharray="147 214"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 15px 'JetBrains Mono',monospace">69%</div>
+        </div>
+        <div>
+          <div style="font:600 10px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.12em">BLIND TIME · TODAY</div>
+          <div style="font:700 30px 'JetBrains Mono',monospace;margin:5px 0 2px">16.6<span style="font-size:15px;color:#7E90AD"> h</span></div>
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#4C6383">longest gap 508 min</div>
+        </div>
+      </div>
+
+      <!-- India passes + sparkline -->
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <span style="font:600 10px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.12em">INDIA PASSES · 15D</span>
+          <span style="font:600 11px 'JetBrains Mono',monospace;color:#45E0A0">▲ 4.1%</span>
+        </div>
+        <div style="font:700 30px 'JetBrains Mono',monospace;margin:6px 0 10px">214</div>
+        <svg viewBox="0 0 300 84" style="width:100%;height:auto;color:#45E0A0;display:block">
+          <defs><linearGradient id="gc1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0.3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+          <path d="{{ areaC }}" fill="url(#gc1c)"/>
+          <path d="{{ pathC }}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- two small stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px">
+          <div style="font:600 10px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.1em">SAR · 15D</div>
+          <div style="font:700 26px 'JetBrains Mono',monospace;color:#4C9BFF;margin-top:6px">1104</div>
+        </div>
+        <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px">
+          <div style="font:600 10px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.1em">OTHER · 15D</div>
+          <div style="font:700 26px 'JetBrains Mono',monospace;color:#FFC247;margin-top:6px">1322</div>
+        </div>
+      </div>
+
+      <!-- live pass feed -->
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px 18px;flex:1">
+        <div style="font:600 10px 'JetBrains Mono',monospace;color:#7E90AD;letter-spacing:.12em;margin-bottom:12px">NEXT PASSES · LIVE</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:11px"><span style="width:8px;height:8px;border-radius:50%;background:#45E0A0;box-shadow:0 0 8px #45E0A0"></span><div style="flex:1"><div style="font:600 12.5px Inter">CARTOSAT-3</div><div style="font:500 10.5px 'JetBrains Mono',monospace;color:#4C6383">India · optical</div></div><div style="text-align:right"><div style="font:600 12px 'JetBrains Mono',monospace;color:#45E0A0">02:14</div><div style="font:500 10px 'JetBrains Mono',monospace;color:#4C6383">el 71°</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px"><span style="width:8px;height:8px;border-radius:50%;background:#4C9BFF;box-shadow:0 0 8px #4C9BFF"></span><div style="flex:1"><div style="font:600 12.5px Inter">RISAT-2BR1</div><div style="font:500 10.5px 'JetBrains Mono',monospace;color:#4C6383">India · SAR</div></div><div style="text-align:right"><div style="font:600 12px 'JetBrains Mono',monospace;color:#4C9BFF">09:47</div><div style="font:500 10px 'JetBrains Mono',monospace;color:#4C6383">el 54°</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5C7A;box-shadow:0 0 8px #FF5C7A"></span><div style="flex:1"><div style="font:600 12.5px Inter">EMISAT</div><div style="font:500 10.5px 'JetBrains Mono',monospace;color:#4C6383">India · ELINT</div></div><div style="text-align:right"><div style="font:600 12px 'JetBrains Mono',monospace;color:#FF5C7A">18:03</div><div style="font:500 10px 'JetBrains Mono',monospace;color:#4C6383">el 39°</div></div></div>
+          <div style="display:flex;align-items:center;gap:11px"><span style="width:8px;height:8px;border-radius:50%;background:#FFC247;box-shadow:0 0 8px #FFC247"></span><div style="flex:1"><div style="font:600 12.5px Inter">GAOFEN-11</div><div style="font:500 10.5px 'JetBrains Mono',monospace;color:#4C6383">China · optical</div></div><div style="text-align:right"><div style="font:600 12px 'JetBrains Mono',monospace;color:#FFC247">22:31</div><div style="font:500 10px 'JetBrains Mono',monospace;color:#4C6383">el 63°</div></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <button style="flex:1;height:42px;border-radius:11px;border:none;background:#45E0A0;color:#04160E;font:700 13px Inter;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">play_arrow</span>Engage trackers</button>
+        <button style="width:110px;height:42px;border-radius:11px;border:1px solid rgba(255,92,122,.4);background:rgba(255,92,122,.08);color:#FF5C7A;font:700 13px Inter;cursor:pointer">Abort all</button>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== FLOATING APPEARANCE SWITCHER ===== -->
+<button onClick="{{ openSettings }}" style="position:fixed;right:24px;bottom:24px;z-index:50;display:inline-flex;align-items:center;gap:11px;height:50px;padding:0 12px 0 20px;border-radius:26px;border:1px solid rgba(255,255,255,.14);background:#12151C;color:#fff;font:600 13px Inter;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.4)">
+  <span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#45E0A0">tune</span>
+  Appearance
+  <span style="font:600 10.5px 'JetBrains Mono',monospace;color:#B9C6DD;padding:5px 10px;border-radius:16px;background:rgba(255,255,255,.09)">{{ themeName }}</span>
+</button>
+
+<!-- ===== SETTINGS · APPEARANCE MODAL ===== -->
+<sc-if value="{{ settingsOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSettings }}" style="position:fixed;inset:0;z-index:60;background:rgba(5,7,14,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,sans-serif">
+  <div onClick="{{ stop }}" style="width:100%;max-width:780px;background:#0E1421;border:1px solid #1E2A44;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.55);overflow:hidden;color:#E7EDF7">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid #1A2740">
+      <div style="display:flex;align-items:center;gap:13px">
+        <span style="width:38px;height:38px;border-radius:10px;background:rgba(69,224,160,.12);color:#45E0A0;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">palette</span></span>
+        <div><div style="font-size:16px;font-weight:700">Dashboard appearance</div><div style="font:500 12px Inter;color:#8A99B4;margin-top:2px">Pick the look for your ATLAS dashboard — applies instantly.</div></div>
+      </div>
+      <button onClick="{{ closeSettings }}" style="width:36px;height:36px;border-radius:10px;border:1px solid #1E2A44;background:transparent;color:#8A99B4;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">close</span></button>
+    </div>
+    <div style="padding:22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <sc-for list="{{ themes }}" as="th" hint-placeholder-count="3">
+        <button onClick="{{ th.onPick }}" style="text-align:left;cursor:pointer;padding:0;border-radius:14px;border:2px solid {{ th.borderColor }};background:#0B111C;overflow:hidden">
+          <div style="height:92px;position:relative;display:flex;align-items:flex-end;padding:12px;background:{{ th.previewBg }}">
+            <div style="display:flex;gap:5px">
+              <sc-for list="{{ th.swatches }}" as="sw" hint-placeholder-count="4">
+                <span style="width:22px;height:22px;border-radius:6px;background:{{ sw }};border:1px solid rgba(255,255,255,.14)"></span>
+              </sc-for>
+            </div>
+            <sc-if value="{{ th.active }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:#45E0A0;color:#04160E;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1">check</span></span>
+            </sc-if>
+          </div>
+          <div style="padding:12px 14px 14px">
+            <div style="font:700 13.5px Inter;color:#E7EDF7">{{ th.name }}</div>
+            <div style="font:500 11.5px Inter;color:#8A99B4;margin-top:4px;line-height:1.45">{{ th.desc }}</div>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;justify-content:flex-end;padding:0 24px 22px">
+      <button onClick="{{ closeSettings }}" style="height:40px;padding:0 22px;border-radius:10px;border:none;background:#45E0A0;color:#04160E;font:700 13px Inter;cursor:pointer">Done</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: 'mission', settingsOpen: false };
+  componentDidMount() {
+    /* Per-theme preview file: always open at this file's built-in default look.
+       The shared 'atlas-theme' persisted value is intentionally NOT read here, so
+       switching Appearance in one theme file never leaks into the others. */
+  }
+  setTheme(t) {
+    this.setState({ theme: t });
+    try { localStorage.setItem('atlas-theme', t); } catch (e) {}
+  }
+  points(vals, w, h, pl, pr, pt, pb) {
+    const n = vals.length, min = Math.min(...vals), max = Math.max(...vals), rng = (max - min) || 1;
+    const iw = w - pl - pr, ih = h - pt - pb;
+    return vals.map((v, i) => [
+      +(pl + (n > 1 ? i / (n - 1) : 0) * iw).toFixed(2),
+      +(pt + ih * (1 - (v - min) / rng)).toFixed(2)
+    ]);
+  }
+  smooth(pts) {
+    if (!pts.length) return '';
+    let d = 'M ' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2[0] + ' ' + p2[1];
+    }
+    return d;
+  }
+  heat(pal) {
+    const days = ['07-06','07-07','07-08','07-09','07-10','07-11','07-12','07-13','07-14','07-15'];
+    const cols = 34;
+    return days.map((day, r) => {
+      const cells = [];
+      for (let c = 0; c < cols; c++) {
+        const s = (r * 37 + c * 29 + ((c * r) % 7) * 13 + (c % 5) * 11) % 100;
+        let k = 'blind';
+        if (s < 58) k = 'blind'; else if (s < 76) k = 'obs'; else if (s < 88) k = 'sar'; else k = 'mil';
+        cells.push({ c: pal[k] });
+      }
+      return { day, cells };
+    });
+  }
+  renderVals() {
+    const dv = [86, 102, 78, 110, 96, 121, 104, 118, 99, 131, 116, 140, 122, 135, 133];
+    const mk = (w, h, pt, pb) => {
+      const pts = this.points(dv, w, h, 6, 6, pt, pb);
+      const line = this.smooth(pts);
+      const base = h - pb;
+      const area = line + ' L ' + pts[pts.length - 1][0] + ' ' + base + ' L ' + pts[0][0] + ' ' + base + ' Z';
+      return { line, area, dx: pts[pts.length - 1][0], dy: pts[pts.length - 1][1] };
+    };
+    const A = mk(760, 190, 12, 16), B = mk(680, 150, 10, 14), C = mk(300, 84, 8, 10);
+    const bmax = Math.max(...dv);
+    const barsFor = (h) => dv.map(v => ({ h: Math.max(6, Math.round(v / bmax * h)), v }));
+    const cd = [{ l: 'China', v: 512 }, { l: 'USA', v: 388 }, { l: 'India', v: 214 }, { l: 'Israel', v: 96 }, { l: 'Other', v: 112 }];
+    const tot = cd.reduce((s, d) => s + d.v, 0), Cc = 2 * Math.PI * 52;
+    const segFor = (pal) => {
+      let acc = 0;
+      return cd.map((d, i) => {
+        const f = d.v / tot;
+        const seg = { label: d.l, val: d.v, pct: Math.round(f * 100), color: pal[i], dash: (f * Cc).toFixed(2) + ' ' + Cc.toFixed(2), offset: (-acc * Cc).toFixed(2) };
+        acc += f; return seg;
+      });
+    };
+    const forecast = [
+      { date: '2026-07-06', inOver: 12, inTilt: 4, otOver: 41, otTilt: 36, sats: 47, blind: 997, rowBgA: 'rgba(52,211,224,.06)' },
+      { date: '2026-07-07', inOver: 12, inTilt: 4, otOver: 41, otTilt: 33, sats: 47, blind: 997, rowBgA: 'transparent' },
+      { date: '2026-07-08', inOver: 11, inTilt: 5, otOver: 40, otTilt: 31, sats: 47, blind: 990, rowBgA: 'transparent' },
+      { date: '2026-07-09', inOver: 13, inTilt: 5, otOver: 42, otTilt: 34, sats: 47, blind: 1002, rowBgA: 'transparent' },
+      { date: '2026-07-10', inOver: 12, inTilt: 4, otOver: 39, otTilt: 35, sats: 46, blind: 985, rowBgA: 'transparent' },
+      { date: '2026-07-11', inOver: 14, inTilt: 6, otOver: 44, otTilt: 37, sats: 47, blind: 1010, rowBgA: 'transparent' },
+      { date: '2026-07-12', inOver: 11, inTilt: 3, otOver: 38, otTilt: 32, sats: 45, blind: 972, rowBgA: 'transparent' },
+      { date: '2026-07-13', inOver: 13, inTilt: 5, otOver: 41, otTilt: 36, sats: 47, blind: 995, rowBgA: 'transparent' }
+    ];
+    const blips = [
+      { x: 33, y: 27, c: '#45E0A0', s: 7 }, { x: 67, y: 22, c: '#4C9BFF', s: 6 }, { x: 78, y: 52, c: '#45E0A0', s: 7 },
+      { x: 61, y: 73, c: '#FF5C7A', s: 6 }, { x: 40, y: 69, c: '#45E0A0', s: 6 }, { x: 23, y: 51, c: '#4C9BFF', s: 6 },
+      { x: 55, y: 39, c: '#45E0A0', s: 8 }, { x: 45, y: 45, c: '#FFC247', s: 6 }, { x: 71, y: 37, c: '#45E0A0', s: 6 },
+      { x: 30, y: 40, c: '#FF5C7A', s: 6 }, { x: 60, y: 61, c: '#4C9BFF', s: 6 }, { x: 48, y: 60, c: '#45E0A0', s: 7 },
+      { x: 36, y: 58, c: '#45E0A0', s: 5 }, { x: 64, y: 48, c: '#4C9BFF', s: 5 }
+    ];
+    const theme = this.state.theme;
+    const nameMap = { mission: 'Mission Control', daylight: 'Daylight Ops', command: 'Command Deck' };
+    const accentMap = { mission: '#34D3E0', daylight: '#2E6BF0', command: '#45E0A0' };
+    const themesDef = [
+      { key: 'mission', name: 'Mission Control', desc: 'Refined dark · glass panels · mono telemetry read.', swatches: ['#070B15', '#34D3E0', '#8B7CF0', '#F0656A'], previewBg: '#0A0F1D' },
+      { key: 'daylight', name: 'Daylight Ops', desc: 'Light SaaS analytics · clean, airy, delta chips.', swatches: ['#F6F8FC', '#2E6BF0', '#12A594', '#E5484D'], previewBg: '#EEF2F8' },
+      { key: 'command', name: 'Command Deck', desc: 'Cinematic radar scope · built for the ops wall.', swatches: ['#05070E', '#45E0A0', '#4C9BFF', '#FFC247'], previewBg: 'radial-gradient(140px 90px at 40% 15%,#132135,#070B14)' }
+    ];
+    const themes = themesDef.map(t => ({ ...t, active: t.key === theme, borderColor: t.key === theme ? accentMap[t.key] : '#212C44', onPick: () => this.setTheme(t.key) }));
+    return {
+      forecast,
+      pathA: A.line, areaA: A.area, dotAX: A.dx, dotAY: A.dy,
+      pathC: C.line, areaC: C.area,
+      barsB: barsFor(120),
+      segsA: segFor(['#34D3E0', '#8B7CF0', '#F2B34B', '#F0656A', '#41506E']),
+      segsB: segFor(['#2E6BF0', '#12A594', '#D98A2B', '#E5484D', '#B4BECE']),
+      donutTotal: '1,322',
+      heatA: this.heat({ blind: '#291320', obs: '#34D08A', sar: '#9B7CF0', mil: '#F0656A' }),
+      heatB: this.heat({ blind: '#FBE7EB', obs: '#17976A', sar: '#7C5CD6', mil: '#E5484D' }),
+      heatC: this.heat({ blind: '#131a2b', obs: '#45E0A0', sar: '#4C9BFF', mil: '#FF5C7A' }),
+      blips,
+      isMission: theme === 'mission',
+      isDaylight: theme === 'daylight',
+      isCommand: theme === 'command',
+      themeName: nameMap[theme],
+      themes,
+      settingsOpen: this.state.settingsOpen,
+      openSettings: () => this.setState({ settingsOpen: true }),
+      closeSettings: () => this.setState({ settingsOpen: false }),
+      stop: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+<script src="./ui_qa.js"></script>
+</body>
+</html>
